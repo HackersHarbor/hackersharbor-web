@@ -81,6 +81,33 @@ export class DatasetImportService implements IDatasetService {
       return row;
     });
 
+    const normalizedFileName = normalizeFileName(file.name);
+    const importedSignature = createDatasetSignature(
+      parsed.headers,
+      rows,
+    );
+
+    const existingDuplicate = datasetRegistry.getAll().find((existing) => {
+      const sameFileName =
+        normalizeFileName(existing.fileName ?? `${existing.name}.csv`) ===
+        normalizedFileName;
+
+      const existingSignature = createDatasetSignature(
+        existing.columns.map((column) =>
+          typeof column === "string" ? column : column.name,
+        ),
+        datasetRegistry.getRows(existing.id),
+      );
+
+      return sameFileName || existingSignature === importedSignature;
+    });
+
+    if (existingDuplicate) {
+      throw new Error(
+        `The current file you're trying to upload is already in the workspace.`,
+      );
+    }
+
     const profile = DatasetProfilingService.profile(
       columns,
       rows,
@@ -293,6 +320,25 @@ function findPrimaryKeyCandidate(
   }
 
   return undefined;
+}
+
+function normalizeFileName(fileName: string): string {
+  return fileName
+    .trim()
+    .replace(/\\.csv$/i, "")
+    .toLocaleLowerCase();
+}
+
+function createDatasetSignature(
+  headers: string[],
+  rows: Record<string, unknown>[],
+): string {
+  return JSON.stringify({
+    headers,
+    rows: rows.map((row) =>
+      headers.map((header) => row[header] ?? null),
+    ),
+  });
 }
 
 function makeTableName(fileName: string): string {

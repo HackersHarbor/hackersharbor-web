@@ -2,6 +2,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+
 import type { DockDataset } from "../types/dataset";
 import { datasetRegistry } from "../services/datasets/DatasetRegistry";
 
@@ -11,16 +12,24 @@ export function useDatasets() {
   );
 
   useEffect(() => {
+    let isMounted = true;
+
     const refresh = () => {
+      if (!isMounted) return;
+
       setDatasets(datasetRegistry.getAll());
     };
 
+    // Subscribe before hydration so updates during hydration are not missed.
     const unsubscribe = datasetRegistry.subscribe(refresh);
 
     datasetRegistry.hydrateFromStorage();
     refresh();
 
-    return unsubscribe;
+    return () => {
+      isMounted = false;
+      unsubscribe();
+    };
   }, []);
 
   const removeDataset = useCallback((id: string) => {
@@ -35,5 +44,6 @@ export function useDatasets() {
     datasets,
     removeDataset,
     clearDatasets,
+    persistenceError: datasetRegistry.getPersistenceError(),
   };
 }

@@ -5,7 +5,7 @@
   QualityIssue,
   QualitySummary,
   Severity,
-} from "./types";
+} from "../types";
 
 export interface QualityScoringOptions {
   scannedRows: number;

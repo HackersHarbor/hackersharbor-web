@@ -16396,3 +16396,3454 @@ gap: 12px;
 .datasetNode:focus-within > .renameDatasetButton { opacity: 1; }
 .renameDatasetButton:hover { color: var(--accent, #29b77a); border-color: var(--border, #315044); background: var(--surface-hover, rgba(41, 183, 122, 0.08)); }
 .renameDatasetButton:focus-visible { outline: 2px solid var(--accent, #29b77a); outline-offset: 1px; opacity: 1; }
+
+/* Keep the SQL row-limit control vertically clear inside the workspace toolbar. */
+.sqlLimitGroup {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding-block: 4px;
+  box-sizing: border-box;
+}
+
+.sqlLimitGroup .limitSelect {
+  height: 28px;
+  min-height: 28px;
+  box-sizing: border-box;
+}
+
+
+/* Explorer schema rows: keep each column compact, with a clear gap between
+   the column name and its inferred type label. */
+.columnsTree .columnNode {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(74px, 46%);
+  align-items: center;
+  column-gap: 12px;
+  min-height: 24px;
+  height: 24px;
+  padding: 0 8px 0 0;
+  box-sizing: border-box;
+}
+
+.columnsTree .columnName {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  line-height: 24px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.columnsTree .typeLabel {
+  display: block;
+  justify-self: stretch;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  line-height: 24px;
+  font-size: 9px;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+   SQL VIEW — ALIGNMENT FIX
+   Scoped to the SQL editor only. Python layout is unchanged.
+   ========================================================= */
+.workspace:has(.codeEditor[aria-label="sql code editor"]) .sqlLimitGroup {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-block: 0;
+  box-sizing: border-box;
+}
+
+.workspace:has(.codeEditor[aria-label="sql code editor"]) .sqlLimitGroup .limitSelect {
+  display: block;
+  height: 28px;
+  min-height: 28px;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.workspaceContent:has(.codeEditor[aria-label="sql code editor"]) .editorHeader {
+  display: flex;
+  flex: 0 0 32px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.workspaceContent:has(.codeEditor[aria-label="sql code editor"]) .editorArea {
+  display: flex;
+  flex: 1 1 0;
+  flex-flow: row nowrap;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.workspaceContent:has(.codeEditor[aria-label="sql code editor"]) .lineNumbers {
+  display: flex;
+  flex: 0 0 38.5px;
+  align-self: stretch;
+  width: 38.5px;
+  min-width: 38.5px;
+  box-sizing: border-box;
+}
+
+.workspaceContent:has(.codeEditor[aria-label="sql code editor"]) .codeEditor {
+  display: block;
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Dataset view navigation: vertically stacked Explorer sidebar buttons. */
+.datasetNavigation {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  margin: 14px 7px 12px;
+  padding: 12px 0 2px;
+  border-top: 1px solid var(--border, #383838);
+}
+
+.datasetNavigationButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 11px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--muted, #b4b4b4);
+  background: transparent;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  transition: color 120ms ease, background 120ms ease, border-color 120ms ease;
+}
+
+.datasetNavigationButton > svg {
+  flex: 0 0 14px;
+  color: #929b95;
+}
+
+.datasetNavigationButton > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.datasetNavigationButton:hover:not(:disabled) {
+  color: var(--text, #f1f1f1);
+  border-color: var(--border, #383838);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.datasetNavigationButtonActive {
+  color: #e8fff2;
+  border-color: rgba(41, 183, 122, 0.32);
+  background: rgba(41, 183, 122, 0.12);
+  box-shadow: inset 2px 0 0 var(--accent, #29b77a);
+}
+
+.datasetNavigationButtonActive > svg {
+  color: #78d6a7;
+}
+
+.datasetNavigationButton:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.datasetNavigationButton:focus-visible {
+  outline: 1px solid var(--accent, #29b77a);
+  outline-offset: 2px;
+}
+
+/* Neutral dark editor background — remove the blue tint. */
+:global(.cm-editor),
+:global(.cm-editor .cm-scroller),
+:global(.cm-editor .cm-content) {
+  background: #1e1e1e !important;
+}
+
+:global(.cm-editor .cm-gutters) {
+  background: #1e1e1e !important;
+  border-right: 1px solid #303030 !important;
+}
+
+
+/* =========================================================
+   EXPLORER PANEL — STRUCTURE AND SPACING REDESIGN
+   Explorer only. Keeps the existing colour palette.
+   ========================================================= */
+
+   .explorerHeader {
+    height: auto;
+    min-height: 62px;
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 5px;
+    padding: 10px 12px 9px;
+  }
+  
+  .explorerHeaderMain {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+  }
+  
+  .explorerHeaderTitle {
+    min-width: 0;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.1px;
+  }
+  
+  .explorerDatasetCount {
+    flex: 0 0 auto;
+    padding: 3px 7px;
+    border: 1px solid var(--border, #383838);
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  
+  .explorerHeaderCaption {
+    display: block;
+    font-size: 10px;
+    line-height: 14px;
+    letter-spacing: 0.1px;
+    opacity: 0.72;
+  }
+  
+  .explorerSearch {
+    height: 32px;
+    flex: 0 0 auto;
+    margin: 10px 9px 12px;
+    padding: 0 9px;
+    border-radius: 4px;
+  }
+  
+  .explorerSearch input {
+    font-size: 11px;
+  }
+  
+  .explorer .tree {
+    padding: 0 8px 12px;
+  }
+  
+  .explorerSectionHeading {
+    min-height: 30px;
+    margin-top: 5px;
+    padding: 0 8px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.55px;
+  }
+  
+  .explorer .treeChildren {
+    padding: 4px 0 5px 10px;
+  }
+  
+  .explorer .datasetNode {
+    position: relative;
+    margin: 2px 0;
+  }
+  
+  .explorer .datasetNode > .treeItem {
+    min-height: 31px;
+    padding: 0 7px;
+    gap: 6px;
+    border-radius: 3px;
+    font-size: 11px;
+  }
+  
+  .explorer .rowCount {
+    flex: 0 0 auto;
+    font-size: 9px;
+  }
+  
+  .explorer .columnsTree {
+    margin: 3px 0 5px 8px;
+    padding: 4px 0 4px 10px;
+    border-left: 1px solid var(--border, #383838);
+  }
+  
+  .explorer .columnNode {
+    min-height: 25px;
+    padding: 0 6px;
+    gap: 7px;
+    font-size: 10px;
+  }
+  
+  .explorer .columnName {
+    flex: 1 1 auto;
+  }
+  
+  .explorer .typeLabel {
+    flex: 0 0 auto;
+    font-size: 9px;
+  }
+  
+  .explorerDatasetTools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    margin: 8px 4px 12px;
+    padding: 9px 0 11px;
+    border-top: 1px solid var(--border, #383838);
+    border-bottom: 1px solid var(--border, #383838);
+  }
+  
+  .explorerDatasetTools .datasetNavigationButton {
+    width: 100%;
+    min-width: 0;
+    min-height: 32px;
+    justify-content: flex-start;
+    gap: 7px;
+    padding: 0 8px;
+    border-radius: 3px;
+    font-size: 10px;
+  }
+  
+  .explorerDatasetTools .datasetNavigationButton > svg {
+    flex: 0 0 auto;
+    width: 13px;
+    height: 13px;
+  }
+  
+  .explorerDatasetTools .datasetNavigationButton > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .explorerWorkspaceSection {
+    margin: 3px 4px 0;
+    padding: 9px 0 0;
+  }
+  
+  .explorerWorkspaceSection .explorerSectionHeading {
+    margin-top: 0;
+    padding-left: 8px;
+  }
+  
+  .explorerWorkspaceSection .treeItem {
+    min-height: 29px;
+    margin: 2px 0;
+    padding-left: 27px;
+    font-size: 11px;
+  }
+  
+  .explorerUploadArea {
+    flex: 0 0 auto;
+    padding: 10px;
+  }
+  
+  .explorerUploadArea :global(button) {
+    min-height: 32px;
+    border-radius: 3px;
+  }
+  
+  /* Keep the Explorer usable at narrower panel widths. */
+  @media (max-width: 1100px) {
+    .explorerDatasetTools {
+      gap: 4px;
+    }
+  
+    .explorerDatasetTools .datasetNavigationButton {
+      padding-right: 5px;
+      padding-left: 6px;
+      font-size: 9px;
+    }
+  }
+
+  /* EXPLORER — REFERENCE-INSPIRED LAYOUT (APPEND ONLY) */
+.explorer .explorerHeader {
+  flex: 0 0 auto;
+  min-height: 40px;
+  height: auto;
+  padding: 6px 9px 5px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+}
+
+.explorer .explorerHeaderMain {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.explorer .explorerHeaderTitle {
+  min-width: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+}
+
+.explorer .explorerHeaderActions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+}
+
+.explorer .explorerDatasetCount {
+  flex: 0 0 auto;
+  padding: 3px 6px;
+  border: 1px solid var(--border, #383838);
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.explorer .explorerImportButton {
+  min-height: 26px;
+  padding: 0 9px;
+  border: 1px solid var(--accent, #16865b);
+  border-radius: 4px;
+  background: var(--accent, #16865b);
+  color: inherit;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.explorer .explorerImportButton:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.explorer .explorerHeaderCaption {
+  display: none;
+}
+
+.explorer .explorerSearch {
+  flex: 0 0 auto;
+  height: 32px;
+  margin: 8px 9px 9px;
+  padding: 0 9px;
+}
+
+.explorer .tree {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 7px 8px;
+}
+
+.explorer .explorerDatasetSection {
+  flex: 1 1 auto;
+  min-height: 70px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: 0 1px 8px;
+}
+
+.explorer .explorerSectionHeading {
+  min-height: 32px;
+  margin: 0 0 4px;
+  padding: 0 8px;
+  border-radius: 3px;
+  font-size: inherit;
+  letter-spacing: .2px;
+}
+
+.explorer .treeChildren {
+  padding: 3px 0 6px 8px;
+}
+
+.explorer .datasetNode {
+  position: relative;
+  margin: 2px 0;
+}
+
+.explorer .datasetNode > .treeItem {
+  min-height: 30px;
+  padding: 0 7px;
+  gap: 6px;
+}
+
+.explorer .columnsTree {
+  margin: 3px 0 5px 9px;
+  padding: 4px 0 4px 10px;
+  border-left: 1px solid var(--border, #383838);
+}
+
+.explorer .columnNode {
+  min-height: 26px;
+  padding: 0 6px;
+  gap: 7px;
+}
+
+.explorer .columnName {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.explorer .typeLabel {
+  flex: 0 0 auto;
+}
+
+.explorer .explorerDatasetTools {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  margin: 8px 2px 0;
+  padding: 9px 0 10px;
+  border-top: 1px solid var(--border, #383838);
+  border-bottom: 1px solid var(--border, #383838);
+}
+
+.explorer .explorerDatasetTools .datasetNavigationButton {
+  width: 100%;
+  min-width: 0;
+  min-height: 32px;
+  justify-content: flex-start;
+  gap: 7px;
+  padding: 0 8px;
+  border-radius: 3px;
+  font-size: inherit;
+}
+
+.explorer .explorerDatasetTools .datasetNavigationButton > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.explorer .explorerWorkspaceSection {
+  flex: 0 0 auto;
+  margin: 0 2px;
+  padding: 8px 0 0;
+  border-top: 0;
+}
+
+.explorer .explorerWorkspaceSection .explorerSectionHeading {
+  margin: 0 0 3px;
+  padding-left: 8px;
+}
+
+.explorer .explorerWorkspaceSection .workspaceItems {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 5px;
+  padding: 0 2px 3px;
+}
+
+.explorer .explorerWorkspaceSection .treeItem {
+  min-width: 0;
+  min-height: 29px;
+  margin: 0;
+  padding: 0 6px;
+  gap: 6px;
+  font-size: inherit;
+}
+
+.explorer .explorerWorkspaceSection .treeItem > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.explorer .explorerUploadArea {
+  display: none;
+}
+
+@media (max-height: 650px) {
+  .explorer .explorerDatasetSection {
+    min-height: 45px;
+  }
+  .explorer .explorerDatasetTools {
+    margin-top: 5px;
+    padding: 6px 0;
+  }
+  .explorer .explorerWorkspaceSection {
+    padding-top: 5px;
+  }
+}
+
+/* EXPLORER — REFERENCE LAYOUT REFINEMENT
+   Append this block to the END of data-explorer.module.css.
+   Existing colours, fonts, handlers and feature visibility are preserved. */
+
+   .explorer {
+    width: 230px;
+    min-width: 205px;
+    max-width: 230px;
+  }
+  
+  .explorer .explorerHeader {
+    min-height: 39px;
+    height: 39px;
+    flex: 0 0 39px;
+    padding: 0 9px 0 11px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    border-bottom: 1px solid var(--border, #383838);
+  }
+  
+  .explorer .explorerHeaderMain {
+    display: contents;
+  }
+  
+  .explorer .explorerHeaderTitle {
+    min-width: 0;
+    font-size: inherit;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  
+  .explorer .explorerHeaderActions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-left: auto;
+  }
+  
+  .explorer .explorerDatasetCount {
+    display: none;
+  }
+  
+  .explorer .explorerImportButton {
+    min-height: 27px;
+    padding: 0 10px;
+    border-radius: 5px;
+    font-size: inherit;
+    font-weight: 600;
+  }
+  
+  .explorer .explorerHeaderCaption {
+    display: none;
+  }
+  
+  .explorer .explorerSearch {
+    flex: 0 0 auto;
+    height: 31px;
+    margin: 8px 8px 9px;
+    padding: 0 9px;
+    border-radius: 6px;
+  }
+  
+  .explorer .tree {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0 8px 7px;
+  }
+  
+  .explorer .explorerDatasetSection {
+    flex: 1 1 auto;
+    min-height: 80px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 0 8px;
+    scrollbar-gutter: stable;
+  }
+  
+  .explorer .explorerSectionHeading {
+    min-height: 31px;
+    margin: 0 0 4px;
+    padding: 0 5px;
+    border-radius: 4px;
+    font-weight: 650;
+  }
+  
+  .explorer .treeChildren {
+    padding: 2px 0 7px 8px;
+  }
+  
+  .explorer .datasetNode {
+    position: relative;
+    margin: 2px 0;
+    padding-right: 0;
+  }
+  
+  .explorer .datasetNode > .treeItem {
+    min-height: 29px;
+    padding: 0 8px;
+    border-radius: 5px;
+    gap: 7px;
+  }
+  
+  .explorer .columnsTree {
+    margin: 3px 0 6px 10px;
+    padding: 3px 0 4px 12px;
+    border-left: 1px solid var(--border, #383838);
+  }
+  
+  .explorer .columnNode {
+    min-height: 25px;
+    padding: 0 6px;
+    gap: 8px;
+  }
+  
+  .explorer .columnName {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  
+  .explorer .typeLabel {
+    flex: 0 0 auto;
+  }
+  
+  .explorer .explorerDatasetTools {
+    display: grid;
+    flex: 0 0 auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    margin: 5px 0 0;
+    padding: 8px 0 9px;
+    border-top: 1px solid var(--border, #383838);
+    border-bottom: 1px solid var(--border, #383838);
+  }
+  
+  .explorer .explorerDatasetTools .datasetNavigationButton {
+    width: 100%;
+    min-width: 0;
+    min-height: 29px;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 0 6px;
+    border-radius: 4px;
+    font: inherit;
+  }
+  
+  .explorer .explorerDatasetTools .datasetNavigationButton > svg {
+    width: 13px;
+    height: 13px;
+    flex: 0 0 13px;
+  }
+  
+  .explorer .explorerDatasetTools .datasetNavigationButton > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .explorer .explorerWorkspaceSection {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 7px 0 0;
+    border-top: 0;
+  }
+  
+  .explorer .explorerWorkspaceSection .explorerSectionHeading {
+    min-height: 30px;
+    margin: 0 0 3px;
+    padding: 0 5px;
+  }
+  
+  .explorer .explorerWorkspaceSection .workspaceItems {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 0 0 3px;
+  }
+  
+  .explorer .explorerWorkspaceSection .treeItem {
+    width: 100%;
+    min-width: 0;
+    min-height: 29px;
+    margin: 0;
+    padding: 0 8px 0 17px;
+    gap: 8px;
+    border-radius: 4px;
+    font: inherit;
+    text-align: left;
+  }
+  
+  .explorer .explorerWorkspaceSection .treeItem > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .explorer .explorerUploadArea {
+    display: none;
+  }
+  
+  @media (max-width: 900px) {
+    .explorer {
+      width: 215px;
+      min-width: 195px;
+      max-width: 215px;
+    }
+  }
+  
+  @media (max-height: 650px) {
+    .explorer .explorerDatasetSection {
+      min-height: 55px;
+    }
+    .explorer .explorerDatasetTools {
+      margin-top: 3px;
+      padding: 5px 0 6px;
+    }
+    .explorer .explorerWorkspaceSection {
+      padding-top: 4px;
+    }
+  }
+
+  
+/* Explorer reference layout — append-only overrides. Keeps the existing palette and typography. */
+.explorer {
+  width: 230px;
+  min-width: 190px;
+  flex: 0 0 230px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.explorerReferenceHeader {
+  flex: 0 0 39px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 9px 0 11px;
+  border-bottom: 1px solid var(--border, #343434);
+}
+
+.explorerReferenceTitle {
+  min-width: 0;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.explorerReferenceImport {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 27px;
+  padding: 0 10px;
+  border: 1px solid #249c68;
+  border-radius: 5px;
+  color: #fff;
+  background: #159b62;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.explorerReferenceImport:hover { filter: brightness(1.08); }
+.explorerReferenceImport:disabled { opacity: .55; cursor: not-allowed; }
+
+.explorerReferenceTabs {
+  flex: 0 0 35px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  border-bottom: 1px solid var(--border, #343434);
+}
+
+.explorerReferenceTab,
+.explorerReferenceTabActive {
+  position: relative;
+  min-width: 0;
+  padding: 0 8px;
+  border: 0;
+  color: var(--muted, #a0a0a0);
+  background: transparent;
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.explorerReferenceTabActive {
+  color: var(--text, #ededed);
+  font-weight: 600;
+}
+
+.explorerReferenceTabActive::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--accent, #20a56a);
+  content: "";
+}
+
+.explorer .searchWrap {
+  flex: 0 0 auto;
+  min-height: 31px;
+  margin: 9px 8px 8px;
+  padding: 0 9px;
+  border-radius: 5px;
+}
+
+.explorer .searchWrap input { font-size: 10px; }
+
+.explorer .tree {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 8px 10px;
+}
+
+.explorer .treeHeading {
+  min-height: 31px;
+  margin-top: 2px;
+  padding: 0 5px;
+  gap: 7px;
+  font-size: 11px;
+}
+
+.explorer .treeChildren { padding: 3px 0 5px 10px; }
+.explorer .datasetNode { position: relative; margin: 2px 0 4px; }
+
+.explorer .datasetNode > .treeItem {
+  min-height: 29px;
+  padding: 0 8px;
+  border-radius: 5px;
+  font-size: 11px;
+}
+
+.explorer .rowCount { flex: 0 0 auto; font-size: 9px; }
+
+.explorer .columnsTree {
+  margin: 4px 0 6px 8px;
+  padding: 4px 0 4px 10px;
+  border-left: 1px solid var(--border, #343434);
+}
+
+.explorer .columnNode {
+  min-height: 24px;
+  padding: 0 5px;
+  font-size: 10px;
+}
+
+.explorer .datasetNavigation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  margin: 8px 0 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border, #343434);
+  border-bottom: 1px solid var(--border, #343434);
+}
+
+.explorer .datasetNavigationButton {
+  min-width: 0;
+  min-height: 29px;
+  padding: 0 6px;
+  gap: 6px;
+  font-size: 10px;
+}
+
+.explorer .datasetNavigationButton > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.explorer .treeSection {
+  margin: 0;
+  padding: 7px 0 0;
+  border-top: 0;
+}
+
+.explorer .treeSection > .treeHeading {
+  min-height: 30px;
+  padding: 0 5px;
+  font-weight: 700;
+}
+
+.explorer .workspaceItems { padding: 2px 0 5px 13px; }
+.explorer .workspaceItems .treeItem { min-height: 29px; padding-left: 8px; font-size: 10px; }
+
+.explorer .uploadDock {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  border: 0;
+}
+
+.explorerWorkspaceFocus .treeSection {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border, #343434);
+}
+
+.explorerWorkspaceSectionActive > .treeHeading {
+  color: var(--text, #ededed);
+}
+
+@media (max-width: 1100px) {
+  .explorer { flex-basis: 215px; width: 215px; }
+}
+
+
+/* EXPLORER REFERENCE LAYOUT — appended overrides; typography and palette inherit existing tokens */
+.explorer { flex: 0 0 230px; width:230px; min-width:210px; display:flex; flex-direction:column; overflow:hidden; }
+.explorerReferenceHeader { flex:0 0 39px; min-height:39px; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 10px; border-bottom:1px solid var(--border,#343434); }
+.explorerReferenceTitle { font:inherit; font-size:12px; font-weight:700; }
+.explorerReferenceImport { min-height:27px; padding:0 10px; border:1px solid var(--border,#3a3a3a); border-radius:5px; font:inherit; font-size:10px; font-weight:600; }
+.explorerReferenceTabs { flex:0 0 34px; min-height:34px; display:grid; grid-template-columns:1fr 1fr; padding:0 8px; border-bottom:1px solid var(--border,#343434); }
+.explorerReferenceTab,.explorerReferenceTabActive { position:relative; min-width:0; padding:0 5px; border:0; background:transparent; color:var(--muted,#aaa); font:inherit; font-size:10px; white-space:nowrap; }
+.explorerReferenceTabActive { color:var(--text,#eee); font-weight:650; }
+.explorerReferenceTabActive::after { position:absolute; right:0; bottom:-1px; left:0; height:2px; background:var(--accent,#29b77a); content:""; }
+.explorer .searchWrap { flex:0 0 31px; height:31px; min-height:31px; margin:9px 8px 10px; padding:0 8px; border-radius:5px; }
+.explorer .tree { flex:1 1 auto; min-height:0; overflow-y:auto; padding:0 8px 10px; }
+.explorer .treeHeading { min-height:29px; margin:3px 0 4px; padding:0 5px; font-size:11px; }
+.explorer .treeChildren { padding:0 0 0 10px; }
+.explorer .datasetNode { position:relative; margin:2px 0; }
+.explorer .datasetNode > .treeItem { min-height:29px; padding:0 7px; border-radius:5px; }
+.explorer .columnsTree { margin:5px 0 7px 9px; padding:3px 0 3px 12px; border-left:1px solid var(--border,#343434); }
+.explorer .columnNode { min-height:25px; padding:0 5px; font-size:10px; }
+.explorer .typeLabel { margin-left:auto; font-size:9px; }
+.explorer .datasetNavigation { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; margin:8px 0 10px; padding:8px 0 9px; border-top:1px solid var(--border,#343434); border-bottom:1px solid var(--border,#343434); }
+.explorer .datasetNavigationButton { min-width:0; min-height:29px; gap:6px; padding:0 6px; font-size:10px; }
+.explorer .datasetNavigationButton > span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.explorer .treeSection { margin:7px 0 0; padding:7px 0 0; border-top:1px solid var(--border,#343434); }
+.explorer .workspaceItems { display:flex; flex-direction:column; gap:1px; padding:1px 0 5px; }
+.explorer .workspaceItems .treeItem { min-height:29px; padding-left:10px; font-size:10.5px; }
+.explorer .uploadDock { flex:0 0 auto; padding:7px 8px; border-top:1px solid var(--border,#343434); }
+.explorer .uploadDock .fullUpload { display:none; }
+.explorer .uploadDock .compactUpload { display:flex; width:100%; min-height:29px; align-items:center; justify-content:center; }
+.explorer .explorerWorkspaceFocus .datasetNavigation { display:none; }
+.explorer .explorerWorkspaceFocus .treeSection { margin-top:0; }
+
+/* Explorer reference layout — append this entire block AFTER the existing Explorer CSS. */
+.explorer {
+  flex: 0 0 250px;
+  width: 250px;
+  min-width: 220px;
+  max-width: 290px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Header and three-section navigation */
+.explorerReferenceHeader {
+  flex: 0 0 40px;
+  min-height: 40px;
+  padding: 0 10px;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.explorerReferenceTitle {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--text);
+}
+.explorerReferenceImport {
+  min-height: 27px;
+  padding: 0 10px;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 650;
+}
+.explorerReferenceTabs {
+  flex: 0 0 36px;
+  min-height: 36px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0 7px;
+  border-bottom: 1px solid var(--border);
+}
+.explorerReferenceTab,
+.explorerReferenceTabActive {
+  min-width: 0;
+  padding: 0 3px;
+  font: inherit;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+/* Search sits directly below the tabs, spanning the Explorer width. */
+.searchWrap {
+  flex: 0 0 34px;
+  min-height: 34px;
+  margin: 8px 9px 7px;
+  padding: 0 9px;
+  border-radius: 7px;
+}
+.searchWrap input {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  font-size: 10px;
+}
+
+/* The tree owns the remaining vertical space and scrolls independently. */
+.tree {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 0 8px 12px;
+  scrollbar-width: thin;
+}
+.treeHeading {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 30px;
+  gap: 7px;
+  margin: 1px 0 2px;
+  padding: 0 4px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+}
+.treeHeading .sectionLabel { margin-right: auto; }
+.treeHeading .sectionCount { margin-left: auto; }
+.treeChildren { padding: 2px 0 0 10px; }
+
+/* Dataset rows, hover actions, and the selected green row. */
+.datasetNode {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20px 20px;
+  align-items: center;
+  margin: 2px 0 4px;
+}
+.datasetNode > .treeItem {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 30px;
+  gap: 7px;
+  padding: 0 8px 0 26px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 550;
+}
+.datasetNode > .treeItem > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.datasetNode > .treeItem .rowCount {
+  flex: 0 0 auto;
+  margin-left: auto;
+  font-size: 9px;
+  white-space: nowrap;
+}
+.datasetNode > .renameDatasetButton,
+.datasetNode > .removeDatasetButton {
+  z-index: 2;
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  color: var(--muted);
+  background: transparent;
+  opacity: 0;
+}
+.datasetNode > .renameDatasetButton { grid-column: 2; }
+.datasetNode > .removeDatasetButton { grid-column: 3; }
+.datasetNode:hover > .renameDatasetButton,
+.datasetNode:hover > .removeDatasetButton,
+.datasetNode:focus-within > .renameDatasetButton,
+.datasetNode:focus-within > .removeDatasetButton { opacity: 1; }
+.datasetNode > .renameDatasetButton:hover,
+.datasetNode > .removeDatasetButton:hover {
+  color: var(--text);
+  background: var(--panel-hover);
+}
+.treeSelected { box-shadow: inset 2px 0 var(--accent); }
+
+/* Nested columns match the indented tree in the reference. */
+.columnsTree {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 3px 0 5px 13px;
+  padding: 2px 0 2px 17px;
+  border-left: 1px solid var(--border);
+}
+.columnNode {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 25px;
+  gap: 8px;
+  padding: 0 6px;
+  font: inherit;
+  font-size: 10px;
+}
+.columnName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: inherit;
+  font-size: 10px;
+}
+.typeLabel {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--muted);
+  font: inherit;
+  font-size: 9px;
+}
+
+/* Bottom Saved Queries / Notebooks groups. */
+.explorerBottomGroups { margin-top: 9px; }
+.treeSection {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px solid var(--border);
+}
+.treeSection .treeHeading {
+  min-height: 29px;
+  margin: 0;
+  padding: 0 4px;
+}
+.workspaceItems { padding: 1px 0 4px 14px; }
+.workspaceItems .treeItem {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 28px;
+  gap: 8px;
+  padding: 0 7px;
+  font: inherit;
+  font-size: 10px;
+  text-align: left;
+}
+.workspaceItems .treeItem > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.explorerNotebookView { padding-top: 1px; }
+.explorerNotebookView .treeSection:first-child { margin-top: 0; }
+
+/* Keep the existing import implementation mounted; the header Import button
+   invokes its hidden file-picker trigger. No extra footer/dropzone is shown. */
+.uploadDock {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.inlineError { flex: 0 0 auto; }
+
+@media (max-width: 900px) {
+  .explorer { flex-basis: 220px; width: 220px; min-width: 195px; }
+}
+
+/* =========================================================
+   EXPLORER REFERENCE REFINEMENT — APPEND ONLY
+   Layout-only polish. Deliberately does NOT set Explorer width,
+   min-width, max-width, font family, font sizes, or theme colors.
+   ========================================================= */
+
+/* Header: align the title and Import control without changing typography. */
+.explorerReferenceHeader {
+  display: flex;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  padding: 0 10px 0 12px;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--border);
+}
+
+.explorerReferenceTitle {
+  min-width: 0;
+  line-height: 1;
+}
+
+.explorerReferenceImport {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+/* Tabs: equal columns and a continuous underline aligned to the panel. */
+.explorerReferenceTabs {
+  display: grid;
+  flex: 0 0 40px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--border);
+}
+
+.explorerReferenceTab,
+.explorerReferenceTabActive {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0 3px;
+  box-sizing: border-box;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  white-space: nowrap;
+}
+
+.explorerReferenceTabActive {
+  border-bottom-color: var(--accent);
+}
+
+.explorerReferenceTab:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Search: consistent inset and full available width. */
+.searchWrap {
+  display: flex;
+  flex: 0 0 36px;
+  align-items: center;
+  min-width: 0;
+  height: 36px;
+  margin: 9px 9px 10px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border-radius: 6px;
+}
+
+.searchWrap input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* The tree owns the remaining vertical space and scrolls independently. */
+.tree {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0 8px 12px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.treeHeading {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 32px;
+  gap: 7px;
+  padding: 0 5px;
+  box-sizing: border-box;
+}
+
+.treeHeading > svg {
+  flex: 0 0 auto;
+}
+
+.treeHeading .sectionLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.treeHeading .sectionCount {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding-left: 6px;
+}
+
+.treeChildren {
+  min-width: 0;
+  margin-left: 5px;
+  padding: 2px 0 0 8px;
+  border-left: 1px solid var(--border);
+}
+
+/* Dataset rows: reserve space for row count and hover actions. */
+.datasetNode {
+  position: relative;
+  min-width: 0;
+}
+
+.datasetNode > .treeItem {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 31px;
+  gap: 6px;
+  padding: 0 7px;
+  box-sizing: border-box;
+  border-radius: 6px;
+}
+
+.datasetNode > .treeItem > span:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.datasetNode > .treeItem .rowCount {
+  flex: 0 0 auto;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.datasetNode .renameDatasetButton,
+.datasetNode .removeDatasetButton {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  transform: translateY(-50%);
+}
+
+.datasetNode .renameDatasetButton {
+  right: 24px;
+}
+
+.datasetNode .removeDatasetButton {
+  right: 2px;
+}
+
+/* Column hierarchy: keep the names and inferred types on stable columns. */
+.columnsTree {
+  min-width: 0;
+  margin: 3px 0 8px 12px;
+  padding: 2px 0 3px 13px;
+  border-left: 1px solid var(--border);
+}
+
+.columnNode {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(42px, auto);
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 25px;
+  gap: 8px;
+  padding: 0 5px 0 2px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.columnName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.typeLabel {
+  min-width: 0;
+  justify-self: end;
+  white-space: nowrap;
+}
+
+/* Bottom groups: consistent dividers and compact nested rows. */
+.explorerBottomGroups {
+  min-width: 0;
+  margin-top: 12px;
+}
+
+.treeSection {
+  min-width: 0;
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.treeSection .treeHeading {
+  min-height: 32px;
+}
+
+.workspaceItems {
+  min-width: 0;
+  padding: 1px 0 5px 17px;
+}
+
+.workspaceItems .treeItem {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 30px;
+  gap: 8px;
+  padding: 0 6px;
+  box-sizing: border-box;
+}
+
+.workspaceItems .treeItem > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Dataset tools stay available, but read as a secondary collapsible group. */
+.treeSection:has(.datasetNavigation) {
+  margin-top: 9px;
+  padding-top: 6px;
+}
+
+.datasetNavigation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 5px;
+  margin: 3px 0 6px;
+  padding: 0 2px;
+}
+
+.datasetNavigationButton {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 29px;
+  gap: 6px;
+  padding: 0 6px;
+  box-sizing: border-box;
+}
+
+.datasetNavigationButton > svg {
+  flex: 0 0 auto;
+}
+
+.datasetNavigationButton > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Notebook tab content uses the same section rhythm as the dataset tab. */
+.explorerNotebookView {
+  min-width: 0;
+}
+
+.explorerNotebookView .treeSection:first-child {
+  margin-top: 0;
+  padding-top: 2px;
+  border-top: 0;
+}
+
+.explorerNotebookView .treeSection + .treeSection {
+  margin-top: 9px;
+}
+
+/* Keep compact upload affordance aligned with the sidebar's inner gutter. */
+.uploadDock {
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 7px 9px;
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   DOCK EXPLORER — SPACING & TREE VISUAL REFINEMENT
+   Final override layer. Keeps the existing tree markup,
+   handlers, sizing model, and workspace behavior intact.
+   ========================================================= */
+
+.explorer {
+  background: #202321;
+  border-right-color: #343b36;
+}
+
+.explorer .tree {
+  padding: 5px 10px 14px;
+  scrollbar-gutter: stable;
+}
+
+.explorer .treeHeading {
+  min-height: 34px;
+  gap: 8px;
+  padding: 0 8px;
+  border-radius: 6px;
+  color: #d7ded9;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.explorer .treeHeading:hover {
+  color: #f1f5f2;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.explorer .treeHeading > svg {
+  color: #9aa69e;
+}
+
+.explorer .treeHeading .sectionCount {
+  color: #89958d;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.explorer .treeChildren {
+  margin: 2px 0 5px 7px;
+  padding: 3px 0 4px 11px;
+  border-left: 1px solid rgba(143, 163, 150, 0.2);
+}
+
+.explorer .datasetNode {
+  margin: 4px 0 7px;
+}
+
+.explorer .datasetNode > .treeItem {
+  min-height: 34px;
+  gap: 9px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #dce5df;
+  font-size: 11.5px;
+  font-weight: 600;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.explorer .datasetNode > .treeItem:hover {
+  color: #f4f8f5;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.explorer .datasetNode > .treeItem.treeSelected,
+.explorer .datasetNode > .treeItem[aria-pressed="true"] {
+  color: #f0faf4;
+  border-color: rgba(65, 180, 124, 0.28);
+  background: linear-gradient(90deg, rgba(41, 183, 122, 0.17), rgba(41, 183, 122, 0.07));
+  box-shadow: inset 2px 0 #35bd80;
+}
+
+.explorer .datasetNode > .treeItem > svg {
+  flex: 0 0 auto;
+  color: #8fc8a9;
+}
+
+.explorer .datasetNode > .treeItem .rowCount {
+  padding: 2px 6px;
+  border: 1px solid rgba(148, 163, 152, 0.16);
+  border-radius: 999px;
+  color: #9eaaa2;
+  background: rgba(255, 255, 255, 0.035);
+  font-size: 9px;
+  line-height: 1.2;
+}
+
+.explorer .datasetNode .renameDatasetButton,
+.explorer .datasetNode .removeDatasetButton {
+  width: 21px;
+  height: 23px;
+  border-radius: 5px;
+}
+
+.explorer .datasetNode:hover .renameDatasetButton,
+.explorer .datasetNode:hover .removeDatasetButton,
+.explorer .datasetNode:focus-within .renameDatasetButton,
+.explorer .datasetNode:focus-within .removeDatasetButton {
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.explorer .datasetNode .renameDatasetButton:hover,
+.explorer .datasetNode .removeDatasetButton:hover {
+  color: #f3f7f4;
+  background: rgba(255, 255, 255, 0.11);
+}
+
+/* Dataset tools: a clearly grouped control area with equal action tiles. */
+.explorer .treeSection:has(.datasetNavigation) {
+  margin: 11px 0 8px;
+  padding: 9px 8px 10px;
+  border: 1px solid rgba(139, 158, 145, 0.16);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.explorer .treeSection:has(.datasetNavigation) > .treeHeading {
+  min-height: 29px;
+  margin: 0 0 7px;
+  padding: 0 2px;
+  color: #cbd6ce;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.explorer .datasetNavigation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.explorer .datasetNavigationButton {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 34px !important;
+  gap: 7px;
+  padding: 0 8px !important;
+  border: 1px solid rgba(143, 161, 148, 0.17);
+  border-radius: 6px;
+  color: #c5d0c8;
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 10.5px !important;
+  font-weight: 500;
+  text-align: left;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    color 140ms ease,
+    transform 140ms ease;
+}
+
+.explorer .datasetNavigationButton > svg {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  color: #9eafa4;
+}
+
+.explorer .datasetNavigationButton > span {
+  min-width: 0;
+  overflow: visible;
+  color: inherit;
+  font-size: inherit;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+.explorer .datasetNavigationButton:hover:not(:disabled) {
+  border-color: rgba(75, 185, 130, 0.35);
+  color: #f0f7f2;
+  background: rgba(41, 183, 122, 0.075);
+}
+
+.explorer .datasetNavigationButtonActive {
+  border-color: rgba(55, 185, 124, 0.48);
+  color: #eafff2;
+  background: rgba(41, 183, 122, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(41, 183, 122, 0.06);
+}
+
+.explorer .datasetNavigationButtonActive > svg {
+  color: #63d49a;
+}
+
+.explorer .datasetNavigationButton:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.explorer .treeSection:has(.datasetNavigation) .workspaceItems {
+  display: grid;
+  gap: 3px;
+  margin-top: 9px;
+  padding: 8px 0 0;
+  border-top: 1px solid rgba(139, 158, 145, 0.13);
+}
+
+.explorer .treeSection:has(.datasetNavigation) .workspaceItems .treeItem {
+  min-height: 30px;
+  padding: 0 8px;
+  border-radius: 5px;
+  color: #aebbb2;
+  font-size: 10.5px;
+}
+
+.explorer .treeSection:has(.datasetNavigation) .workspaceItems .treeItem:hover {
+  color: #edf5ef;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+/* Columns: a calmer nested branch with predictable name/type alignment. */
+.explorer .columnsTree,
+.explorer [role="group"][aria-label^="Columns in"] {
+  min-width: 0;
+  margin: 5px 0 8px 13px;
+  padding: 4px 0 5px 13px;
+  border-left: 1px solid rgba(143, 163, 150, 0.2);
+}
+
+.explorer .columnNode {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(48px, auto);
+  align-items: center;
+  min-width: 0;
+  min-height: 28px;
+  height: auto;
+  gap: 9px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: #c3cec6;
+  background: transparent;
+  text-align: left;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.explorer .columnNode:hover {
+  color: #eff5f0;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.explorer .columnNode.treeSelected,
+.explorer .columnNode[aria-pressed="true"] {
+  border-color: rgba(65, 180, 124, 0.25);
+  color: #edfff4;
+  background: rgba(41, 183, 122, 0.105);
+}
+
+.explorer .columnName {
+  min-width: 0;
+  overflow: hidden;
+  color: inherit;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 10.5px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.explorer .typeLabel {
+  min-width: 0;
+  margin-left: 0;
+  justify-self: end;
+  color: #91a99a;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 9px;
+  line-height: 1.3;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.explorer .explorerBottomGroups {
+  margin-top: 13px;
+}
+
+.explorer .explorerBottomGroups > .treeSection {
+  margin: 7px 0 0;
+  padding: 6px 4px 0;
+  border-top: 1px solid rgba(139, 158, 145, 0.14);
+}
+
+.explorer .explorerBottomGroups > .treeSection > .treeHeading {
+  min-height: 32px;
+  padding: 0 5px;
+  border-radius: 5px;
+  color: #b9c5bd;
+}
+
+.explorer .explorerBottomGroups > .treeSection > .treeHeading:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.explorer .workspaceItems {
+  padding: 3px 0 6px 14px;
+}
+
+.explorer .workspaceItems .treeItem {
+  min-height: 30px;
+  gap: 8px;
+  padding: 0 8px;
+  border-radius: 5px;
+  color: #b7c2ba;
+  font-size: 10.5px;
+}
+
+.explorer .workspaceItems .treeItem:hover {
+  color: #eff5f0;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.explorer .treeEmpty {
+  margin: 8px 3px;
+  padding: 12px;
+  border: 1px dashed rgba(139, 158, 145, 0.2);
+  border-radius: 7px;
+  color: #9aa79f;
+  background: rgba(255, 255, 255, 0.02);
+  line-height: 1.5;
+}
+
+.explorer .tree button:focus-visible {
+  outline: 1px solid rgba(77, 201, 139, 0.8);
+  outline-offset: 1px;
+}
+
+@media (max-width: 900px) {
+  .explorer .tree {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .explorer .treeSection:has(.datasetNavigation) {
+    padding-right: 7px;
+    padding-left: 7px;
+  }
+
+  .explorer .datasetNavigation {
+    gap: 6px;
+  }
+
+  .explorer .datasetNavigationButton {
+    gap: 5px;
+    padding-right: 6px !important;
+    padding-left: 6px !important;
+    font-size: 10px !important;
+  }
+}
+
+@media (max-width: 650px) {
+  .explorer .datasetNode > .treeItem {
+    min-height: 32px;
+  }
+
+  .explorer .columnNode {
+    min-height: 27px;
+    gap: 6px;
+  }
+}
+
+
+/* =========================================================
+   EXPLORER TREE — classic connected file-tree presentation
+   ========================================================= */
+
+.explorer .tree {
+  --tree-guide: #4a514d;
+  --tree-guide-soft: #3b433e;
+  --tree-row-height: 29px;
+}
+
+.explorer .treeChildren {
+  position: relative;
+  margin-left: 7px;
+  padding: 2px 0 5px 13px;
+  border-left: 1px solid var(--tree-guide);
+}
+
+.explorer .datasetNode {
+  position: relative;
+  margin: 1px 0 3px;
+}
+
+.explorer .datasetNode::before {
+  position: absolute;
+  top: 14px;
+  left: -14px;
+  width: 13px;
+  height: 1px;
+  background: var(--tree-guide);
+  content: "";
+  pointer-events: none;
+}
+
+.explorer .datasetNode > div:first-child {
+  position: relative;
+  min-width: 0;
+}
+
+.explorer .datasetNode > div:first-child > .treeItem {
+  min-height: var(--tree-row-height);
+  gap: 7px;
+  padding: 0 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.explorer .datasetNode > div:first-child > .treeItem > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.explorer .datasetNode > div:first-child > .treeItem > span:first-child::before {
+  flex: 0 0 12px;
+  width: 12px;
+  height: 9px;
+  margin-right: 7px;
+  border: 1px solid #91a39a;
+  border-top-width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, rgba(145, 163, 154, .16), transparent);
+  content: "";
+  opacity: .82;
+}
+
+.explorer .datasetNode > div:first-child > button:first-child {
+  color: #a9b4ad;
+}
+
+.explorer .columnsTree {
+  position: relative;
+  margin: 2px 0 7px 13px;
+  padding: 2px 0 3px 14px;
+  border-left: 1px solid var(--tree-guide);
+}
+
+.explorer .datasetToolsBranch,
+.explorer .datasetColumnsBranch {
+  position: relative;
+}
+
+.explorer .datasetToolsBranch::before,
+.explorer .datasetColumnsBranch::before {
+  position: absolute;
+  top: 14px;
+  left: -15px;
+  width: 14px;
+  height: 1px;
+  background: var(--tree-guide);
+  content: "";
+  pointer-events: none;
+}
+
+.explorer .datasetToolsBranch > button,
+.explorer .datasetColumnsBranch {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 28px;
+  gap: 7px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 3px;
+  color: #c2cbc5;
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.explorer .datasetToolsBranch > button:hover,
+.explorer .datasetColumnsBranch:hover {
+  color: #f0f5f1;
+  background: #2c332f;
+}
+
+.explorer .datasetToolsBranch > button > svg,
+.explorer .datasetColumnsBranch > svg {
+  flex: 0 0 auto;
+  color: #9eaaa2;
+}
+
+.explorer .datasetToolsList,
+.explorer .datasetColumnList {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 1px 0 5px 12px;
+  padding: 1px 0 2px 14px;
+  border-left: 1px solid var(--tree-guide-soft);
+}
+
+.explorer .datasetToolsList::before,
+.explorer .datasetColumnList::before {
+  position: absolute;
+  top: 0;
+  left: -1px;
+  width: 1px;
+  height: 100%;
+  background: var(--tree-guide-soft);
+  content: "";
+  pointer-events: none;
+}
+
+.explorer .datasetToolsList .datasetNavigationButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  min-height: 28px;
+  gap: 8px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: #c0c9c3;
+  background: transparent;
+  text-align: left;
+  font-size: 11px;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.explorer .datasetToolsList .datasetNavigationButton::before,
+.explorer .datasetColumnList .columnNode::before {
+  position: absolute;
+  top: 50%;
+  left: -15px;
+  width: 14px;
+  height: 1px;
+  background: var(--tree-guide-soft);
+  content: "";
+  pointer-events: none;
+}
+
+.explorer .datasetToolsList .datasetNavigationButton:hover {
+  border-color: #3d4b43;
+  color: #f0f5f1;
+  background: #29342e;
+}
+
+.explorer .datasetToolsList .datasetNavigationButtonActive {
+  border-color: rgba(41, 183, 122, .45);
+  color: #e9fff4;
+  background: rgba(41, 183, 122, .13);
+  box-shadow: inset 2px 0 #29b77a;
+}
+
+.explorer .datasetToolsList .datasetNavigationButton > svg {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  color: #aab7af;
+}
+
+.explorer .datasetToolsList .datasetNavigationButtonActive > svg {
+  color: #62d69f;
+}
+
+.explorer .datasetToolsList .datasetNavigationButton > span {
+  min-width: 0;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+.explorer .datasetColumnList .columnNode {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(48px, auto);
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 27px;
+  gap: 7px;
+  padding: 0 7px 0 5px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  text-align: left;
+  font-size: 11px;
+}
+
+.explorer .datasetColumnList .columnName {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  color: #d0d8d2;
+  font-family: inherit;
+  font-size: 11px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.explorer .datasetColumnList .columnName::before {
+  flex: 0 0 9px;
+  width: 7px;
+  height: 10px;
+  margin-right: 8px;
+  border: 1px solid #829087;
+  border-radius: 1px;
+  background:
+    linear-gradient(135deg, transparent 0 6px, #829087 6px 7px, transparent 7px);
+  content: "";
+  opacity: .72;
+}
+
+.explorer .datasetColumnList .typeLabel {
+  justify-self: end;
+  margin-left: 0;
+  color: #9ca9a1;
+  font-family: inherit;
+  font-size: 10px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.explorer .datasetColumnList .columnNode:hover {
+  border-color: #3b4941;
+  background: #29332e;
+}
+
+.explorer .datasetColumnList .columnNode.treeSelected {
+  border-color: rgba(41, 183, 122, .42);
+  color: #effaf3;
+  background: rgba(41, 183, 122, .12);
+  box-shadow: inset 2px 0 #29b77a;
+}
+
+.explorer .datasetColumnList .columnNode.treeSelected .columnName {
+  color: #effaf3;
+}
+
+@media (max-width: 760px) {
+  .explorer .datasetToolsList .datasetNavigationButton > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+
+/* =========================================================
+   EXPLORER TREE — restrained file-explorer connector system
+   Consolidated tree styling: dotted vertical guides, short branch
+   connectors, no per-row arrows, and no duplicate guide overlays.
+   ========================================================= */
+
+.explorer .tree {
+  --tree-guide: rgba(157, 176, 164, 0.48);
+  --tree-guide-soft: rgba(145, 165, 152, 0.38);
+}
+
+/* Main dataset and nested-column rails. */
+.explorer .treeChildren,
+.explorer .columnsTree {
+  border-left: 1px dotted var(--tree-guide);
+}
+
+/* Nested tool and column rails use the same quiet dotted treatment. */
+.explorer .datasetToolsList,
+.explorer .datasetColumnList {
+  border-left: 1px dotted var(--tree-guide-soft);
+}
+
+/* The containers already have a border-left; disable their old pseudo
+   rails so no doubled or unusually bright dotted lines appear. */
+.explorer .treeChildren::before,
+.explorer .columnsTree::before,
+.explorer .datasetToolsList::before,
+.explorer .datasetColumnList::before {
+  display: none;
+  content: none;
+}
+
+/* Short dotted branch connectors meet the vertical guide cleanly. */
+.explorer .datasetNode::before,
+.explorer .datasetToolsBranch::before,
+.explorer .datasetColumnsBranch::before,
+.explorer .datasetToolsList .datasetNavigationButton::before,
+.explorer .datasetColumnList .columnNode::before {
+  background: none;
+  border: 0;
+  border-top: 1px dotted var(--tree-guide);
+  border-radius: 0;
+  transform: none;
+}
+
+.explorer .datasetToolsList .datasetNavigationButton::before,
+.explorer .datasetColumnList .columnNode::before {
+  border-top-color: var(--tree-guide-soft);
+}
+
+/* Keep the dataset row and active tool hierarchy calm and distinct. */
+.explorer .datasetNode > .treeItem,
+.explorer .datasetNode > div:first-child > .treeItem {
+  border-radius: 4px;
+}
+
+.explorer .datasetToolsList .datasetNavigationButton,
+.explorer .datasetColumnList .columnNode {
+  position: relative;
+}
+
+/* No decorative arrows on every child row. Expand chevrons remain only
+   on expandable branches, where they communicate actual tree behavior. */
+.explorer .datasetToolsList .datasetNavigationButton::after,
+.explorer .datasetColumnList .columnNode::after {
+  display: none;
+  content: none;
+}
+
+/* Preserve the existing compact alignment and column-type right edge. */
+.explorer .datasetToolsList .datasetNavigationButton {
+  padding-left: 7px;
+}
+
+.explorer .datasetColumnList .columnNode {
+  padding-left: 5px;
+  grid-template-columns: minmax(0, 1fr) 54px;
+}
+
+/* =========================================================
+   EXPLORER TREE — consistent curved child branches
+   Every tool and column gets the same rounded elbow, a small
+   arrow tip, and a clear gap before the vertical dotted guide.
+   ========================================================= */
+.explorer .tree {
+  --tree-guide: rgba(157, 176, 164, 0.48);
+  --tree-guide-soft: rgba(145, 165, 152, 0.42);
+  --tree-arrow: rgba(171, 191, 178, 0.82);
+  --tree-rail-cutout: #222;
+}
+
+/* Keep the dotted rails on the parent containers. */
+.explorer .treeChildren,
+.explorer .columnsTree {
+  border-left: 1px dotted var(--tree-guide);
+}
+
+.explorer .datasetToolsList,
+.explorer .datasetColumnList {
+  border-left: 1px dotted var(--tree-guide-soft);
+}
+
+/* A curved elbow on every tool and every column. Its small opaque
+   backing masks the rail at the turn, leaving a visible break before
+   the dotted guide resumes below the branch. */
+.explorer .datasetToolsList .datasetNavigationButton::before,
+.explorer .datasetColumnList .columnNode::before {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  top: calc(50% - 7px);
+  left: -15px;
+  width: 14px;
+  height: 12px;
+  border: 0;
+  border-left: 1px dotted var(--tree-guide-soft);
+  border-bottom: 1px dotted var(--tree-guide-soft);
+  border-bottom-left-radius: 8px;
+  background: var(--tree-rail-cutout);
+  content: "";
+  pointer-events: none;
+}
+
+/* Small arrow at the end of the curve. The gap to the row icon is
+   intentional, so the connector never crowds the item label. */
+.explorer .datasetToolsList .datasetNavigationButton::after,
+.explorer .datasetColumnList .columnNode::after {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  top: calc(50% + 1px);
+  left: -4px;
+  width: 4px;
+  height: 4px;
+  border: 0;
+  border-top: 1px solid var(--tree-arrow);
+  border-right: 1px solid var(--tree-arrow);
+  border-radius: 0;
+  background: transparent;
+  content: "";
+  pointer-events: none;
+  transform: rotate(45deg);
+}
+
+/* Preserve enough room between the arrow and the actual child content. */
+.explorer .datasetToolsList .datasetNavigationButton {
+  padding-left: 9px;
+}
+
+.explorer .datasetColumnList .columnNode {
+  padding-left: 7px;
+}
+
+/* Active tool connectors use the green accent; all other branches stay neutral. */
+.explorer .datasetToolsList .datasetNavigationButtonActive::before {
+  border-left-color: rgba(67, 207, 143, 0.82);
+  border-bottom-color: rgba(67, 207, 143, 0.82);
+}
+
+.explorer .datasetToolsList .datasetNavigationButtonActive::after {
+  border-top-color: #55d99a;
+  border-right-color: #55d99a;
+}
+
+
+/* =========================================================
+   EXPLORER TREE — rounded L branches with terminal arrows
+   The main rails remain dotted. Each child receives a clearly
+   visible curved elbow and a small right-facing arrow.
+   ========================================================= */
+
+.explorer .tree {
+  --tree-guide: rgba(157, 176, 164, 0.48);
+  --tree-guide-soft: rgba(145, 165, 152, 0.42);
+  --tree-elbow: rgba(166, 187, 174, 0.78);
+  --tree-arrow: rgba(190, 208, 196, 0.92);
+  --tree-rail-cutout: #222;
+}
+
+/* Keep the parent rails dotted and quiet. */
+.explorer .treeChildren,
+.explorer .columnsTree {
+  border-left: 1px dotted var(--tree-guide);
+}
+
+.explorer .datasetToolsList,
+.explorer .datasetColumnList {
+  border-left: 1px dotted var(--tree-guide-soft);
+}
+
+/* Draw a rounded L: vertical stem, curved lower corner, then
+   horizontal branch ending just before the child row content. */
+.explorer .datasetToolsList .datasetNavigationButton::before,
+.explorer .datasetColumnList .columnNode::before {
+  display: block;
+  position: absolute;
+  z-index: 3;
+  top: calc(50% - 7px);
+  left: -15px;
+  width: 14px;
+  height: 12px;
+  box-sizing: border-box;
+  border: 0;
+  border-left: 1px solid var(--tree-elbow);
+  border-bottom: 1px solid var(--tree-elbow);
+  border-bottom-left-radius: 8px;
+  background: var(--tree-rail-cutout);
+  content: "";
+  pointer-events: none;
+}
+
+/* The arrowhead is placed at the open end of each L. */
+.explorer .datasetToolsList .datasetNavigationButton::after,
+.explorer .datasetColumnList .columnNode::after {
+  display: block;
+  position: absolute;
+  z-index: 4;
+  top: calc(50% + 2px);
+  left: -4px;
+  width: 5px;
+  height: 5px;
+  box-sizing: border-box;
+  border: 0;
+  border-top: 1.25px solid var(--tree-arrow);
+  border-right: 1.25px solid var(--tree-arrow);
+  border-radius: 0;
+  background: transparent;
+  content: "";
+  pointer-events: none;
+  transform: rotate(45deg);
+  transform-origin: center;
+}
+
+/* Leave a comfortable visual gap between the arrow and child icon. */
+.explorer .datasetToolsList .datasetNavigationButton {
+  padding-left: 10px;
+}
+
+.explorer .datasetColumnList .columnNode {
+  padding-left: 8px;
+}
+
+/* Active tool branch follows the existing green selection accent. */
+.explorer .datasetToolsList .datasetNavigationButtonActive::before {
+  border-left-color: rgba(76, 211, 149, 0.95);
+  border-bottom-color: rgba(76, 211, 149, 0.95);
+}
+
+.explorer .datasetToolsList .datasetNavigationButtonActive::after {
+  border-top-color: #62dfa5;
+  border-right-color: #62dfa5;
+}
+
+
+/* =========================================================
+   EXPLORER TREE — dotted branch with a curved centre elbow
+   Match the supplied reference: straight dotted vertical rail,
+   a single rounded turn, straight dotted horizontal branch,
+   and a small terminal arrow mark.
+   ========================================================= */
+
+.explorer .tree {
+  --tree-guide: rgba(169, 188, 176, 0.58);
+  --tree-guide-soft: rgba(169, 188, 176, 0.52);
+  --tree-branch-arrow: #b8c9be;
+}
+
+/* Each tool and column branches from the existing straight dotted rail.
+   Only the corner is rounded; both straight runs remain dotted. */
+.explorer .datasetToolsList .datasetNavigationButton::before,
+.explorer .datasetColumnList .columnNode::before {
+  display: block;
+  position: absolute;
+  z-index: 3;
+  top: calc(50% - 8px);
+  left: -15px;
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border: 0;
+  border-left: 1px dotted var(--tree-guide-soft);
+  border-bottom: 1px dotted var(--tree-guide-soft);
+  border-bottom-left-radius: 8px;
+  background: transparent;
+  content: "";
+  pointer-events: none;
+}
+
+/* A distinct arrow mark at the end of the horizontal dotted run. */
+.explorer .datasetToolsList .datasetNavigationButton::after,
+.explorer .datasetColumnList .columnNode::after {
+  display: block;
+  position: absolute;
+  z-index: 4;
+  top: calc(50% - 8px);
+  left: -5px;
+  width: 9px;
+  height: 14px;
+  border: 0;
+  color: var(--tree-branch-arrow);
+  background: transparent;
+  content: "›";
+  font-family: Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 14px;
+  pointer-events: none;
+}
+
+/* Keep the arrow comfortably separated from the child icon and label. */
+.explorer .datasetToolsList .datasetNavigationButton {
+  padding-left: 10px;
+}
+
+.explorer .datasetColumnList .columnNode {
+  padding-left: 8px;
+}
+
+/* Active tool branch follows the existing green selection accent. */
+.explorer .datasetToolsList .datasetNavigationButtonActive::before {
+  border-left-color: rgba(76, 211, 149, 0.9);
+  border-bottom-color: rgba(76, 211, 149, 0.9);
+}
+
+.explorer .datasetToolsList .datasetNavigationButtonActive::after {
+  color: #62dfa5;
+}
+
+
+/* =========================================================
+   EXPLORER TREE — reference-matched dotted elbow connectors
+   Straight dotted vertical + horizontal runs, with only the
+   90-degree corner rounded and a small terminal chevron.
+   ========================================================= */
+
+.explorer .tree {
+  --tree-branch-line: rgba(184, 202, 190, 0.78);
+  --tree-branch-arrow: rgba(202, 218, 207, 0.96);
+  --tree-active-branch: #62dfa5;
+}
+
+/* The vertical rail remains a continuous, straight dotted guide. */
+.explorer .treeChildren,
+.explorer .columnsTree,
+.explorer .datasetToolsList,
+.explorer .datasetColumnList {
+  border-left-style: dotted;
+  border-left-color: var(--tree-branch-line);
+}
+
+/* Each child row draws only a short branch: straight vertical,
+   one rounded lower corner, then straight horizontal dotted line. */
+.explorer .datasetToolsList .datasetNavigationButton::before,
+.explorer .datasetColumnList .columnNode::before {
+  display: block;
+  position: absolute;
+  z-index: 5;
+  top: calc(50% - 9px);
+  left: -15px;
+  width: 14px;
+  height: 17px;
+  box-sizing: border-box;
+  border: 0;
+  border-left: 1px dotted var(--tree-branch-line);
+  border-bottom: 1px dotted var(--tree-branch-line);
+  border-bottom-left-radius: 8px;
+  background: transparent;
+  content: "";
+  pointer-events: none;
+}
+
+/* Small right-facing arrow sits exactly at the end of the horizontal
+   run. It is kept separate from the row icon by the existing padding. */
+.explorer .datasetToolsList .datasetNavigationButton::after,
+.explorer .datasetColumnList .columnNode::after {
+  display: block;
+  position: absolute;
+  z-index: 6;
+  top: calc(50% - 8px);
+  left: -5px;
+  width: 9px;
+  height: 16px;
+  border: 0;
+  color: var(--tree-branch-arrow);
+  background: transparent;
+  content: "›";
+  font-family: Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 16px;
+  pointer-events: none;
+}
+
+/* The selected tool uses the workspace green; all other branches
+   keep the same quiet neutral dotted treatment. */
+.explorer .datasetToolsList .datasetNavigationButtonActive::before {
+  border-left-color: var(--tree-active-branch);
+  border-bottom-color: var(--tree-active-branch);
+}
+
+.explorer .datasetToolsList .datasetNavigationButtonActive::after {
+  color: var(--tree-active-branch);
+}
+
+
+/* =========================================================
+   FINAL TREE CONNECTOR — reference-matched dotted elbow
+   One shared straight dotted rail; each child branch starts
+   on that rail, rounds only at the corner, then runs straight
+   to a small arrowhead. This block intentionally overrides
+   earlier experimental connector rules above.
+   ========================================================= */
+.explorer .tree {
+  --tree-branch: #aebfb4;
+  --tree-branch-active: #62dfa5;
+}
+
+/* Keep one continuous dotted rail for each child group. */
+.explorer .datasetToolsList,
+.explorer .datasetColumnList {
+  position: relative !important;
+  border-left: 1px dotted var(--tree-branch) !important;
+}
+
+/* Remove the old duplicate rail overlay that covered the dotted rail. */
+.explorer .datasetToolsList::before,
+.explorer .datasetColumnList::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* Each row gets a dotted branch: short vertical lead, one rounded
+   turn, then a straight dotted horizontal run with an arrowhead. */
+.explorer .datasetToolsList .datasetNavigationButton::before,
+.explorer .datasetColumnList .columnNode::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  z-index: 8 !important;
+  top: calc(50% - 9px) !important;
+  left: -15px !important;
+  width: 25px !important;
+  height: 18px !important;
+  box-sizing: border-box !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  background-repeat: no-repeat !important;
+  background-position: left top !important;
+  background-size: 25px 18px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='25' height='18' viewBox='0 0 25 18'%3E%3Cpath d='M1 0 V4 Q1 10 7 10 H21' fill='none' stroke='%23aebfb4' stroke-width='1.15' stroke-dasharray='1 3.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 6 L21 10 L17 14' fill='none' stroke='%23aebfb4' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  pointer-events: none !important;
+}
+
+/* The arrow is part of the SVG branch; suppress all older text/chevron arrows. */
+.explorer .datasetToolsList .datasetNavigationButton::after,
+.explorer .datasetColumnList .columnNode::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Active tool branch uses the same geometry with the green accent. */
+.explorer .datasetToolsList .datasetNavigationButtonActive::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='25' height='18' viewBox='0 0 25 18'%3E%3Cpath d='M1 0 V4 Q1 10 7 10 H21' fill='none' stroke='%2362dfa5' stroke-width='1.25' stroke-dasharray='1 3.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 6 L21 10 L17 14' fill='none' stroke='%2362dfa5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+
+/* Keep the existing row spacing and text positions intact. */
+.explorer .datasetToolsList .datasetNavigationButton,
+.explorer .datasetColumnList .columnNode {
+  overflow: visible !important;
+}
+
+/* Refined Dock Studio action buttons: compact, restrained, and consistent. */
+.toolbarRunSplit {
+  gap: 0 !important;
+  align-items: stretch !important;
+  border-radius: 4px !important;
+  overflow: hidden;
+  box-shadow: none !important;
+}
+
+.toolbarRunSplit .runPrimary {
+  min-height: 28px !important;
+  height: 28px !important;
+  padding: 0 11px !important;
+  gap: 6px !important;
+  border: 1px solid #286b50 !important;
+  border-right: 0 !important;
+  border-radius: 4px 0 0 4px !important;
+  background: #205b43 !important;
+  color: #e5f2eb !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035) !important;
+  transition: background 120ms ease, border-color 120ms ease !important;
+}
+
+.toolbarRunSplit .runPrimary:hover:not(:disabled) {
+  background: #28694d !important;
+  border-color: #347c5c !important;
+}
+
+.toolbarRunSplit .runPrimary:active:not(:disabled) {
+  background: #194b37 !important;
+}
+
+.toolbarRunSplit .runPrimary:focus-visible,
+.toolbarRunSplit .runDropdownButton:focus-visible,
+.explorerReferenceImport:focus-visible {
+  outline: 2px solid rgba(104, 190, 146, 0.72) !important;
+  outline-offset: 2px !important;
+}
+
+.toolbarRunSplit .runDropdownButton {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 25px !important;
+  min-width: 25px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+  border: 1px solid #286b50 !important;
+  border-radius: 0 4px 4px 0 !important;
+  background: #205b43 !important;
+  color: #d2e4d9 !important;
+  box-shadow: none !important;
+  transition: background 120ms ease, border-color 120ms ease !important;
+}
+
+.toolbarRunSplit .runDropdownButton:hover:not(:disabled) {
+  background: #28694d !important;
+  border-color: #347c5c !important;
+}
+
+.toolbarRunSplit .runPrimary:disabled,
+.toolbarRunSplit .runDropdownButton:disabled {
+  background: #29332e !important;
+  border-color: #3a4a41 !important;
+  color: #89988f !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+
+.explorerReferenceImport {
+  min-height: 27px !important;
+  height: 27px !important;
+  padding: 0 10px !important;
+  gap: 5px !important;
+  border: 1px solid #3b5a49 !important;
+  border-radius: 4px !important;
+  background: #242d28 !important;
+  color: #b9d2c3 !important;
+  font-size: 10px !important;
+  font-weight: 550 !important;
+  letter-spacing: 0 !important;
+  box-shadow: none !important;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease !important;
+}
+
+.explorerReferenceImport:hover:not(:disabled) {
+  border-color: #527a62 !important;
+  background: #2b3931 !important;
+  color: #d6e8dc !important;
+}
+
+.explorerReferenceImport:active:not(:disabled) {
+  background: #202923 !important;
+}
+
+.explorerReferenceImport:disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+}
+
+
+/* =========================================================
+   DOCK EXECUTION TOOLBAR — RESTORED HORIZONTAL LAYOUT
+   The current DataExplorer.tsx renders these dedicated wrapper
+   classes. Keep both wrapper levels in a single 38px row.
+   ========================================================= */
+.dockExecutionToolbar {
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex: 0 0 38px !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 38px !important;
+  max-height: 38px !important;
+  height: 38px !important;
+  gap: 12px !important;
+  padding: 0 10px !important;
+  overflow: visible !important;
+  position: relative;
+  z-index: 20;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.dockExecutionToolbar > .toolbarExecutionLeft,
+.dockExecutionToolbar > .toolbarExecutionRight {
+  box-sizing: border-box;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  flex-wrap: nowrap !important;
+  gap: 7px;
+}
+
+.dockExecutionToolbar > .toolbarExecutionLeft {
+  flex: 0 0 auto !important;
+  justify-content: flex-start;
+  padding-left: 3px;
+}
+
+.dockExecutionToolbar > .toolbarExecutionRight {
+  flex: 1 1 auto !important;
+  justify-content: flex-end !important;
+  margin-left: auto !important;
+  white-space: nowrap;
+}
+
+.toolbarBreadcrumb {
+  display: inline-flex !important;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  min-width: max-content;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.toolbarBreadcrumb > span:first-child {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.toolbarBreadcrumbSeparator {
+  color: var(--subtle);
+  font-weight: 400;
+}
+
+.toolbarBreadcrumb strong {
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.dockExecutionToolbar .newMenuWrap,
+.dockExecutionToolbar .runMenuWrap {
+  position: relative;
+  display: inline-flex !important;
+  flex: 0 0 auto;
+  align-items: center;
+  height: 27px;
+  min-width: 0;
+}
+
+.dockExecutionToolbar .toolbarRunSplit {
+  display: inline-flex !important;
+  flex: 0 0 auto;
+  flex-direction: row !important;
+  align-items: stretch;
+  gap: 0 !important;
+  height: 27px;
+  white-space: nowrap;
+}
+
+.dockExecutionToolbar .toolbarDivider {
+  display: block;
+  flex: 0 0 1px;
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: var(--border-strong);
+}
+
+.dockExecutionToolbar .toolbarSecondary {
+  display: inline-flex !important;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.dockExecutionToolbar .sqlLimitGroup {
+  display: flex !important;
+  flex: 0 0 auto;
+  flex-direction: row !important;
+  align-items: center;
+  align-self: center;
+  gap: 5px;
+  height: 27px;
+  margin: 0 0 0 4px !important;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.dockExecutionToolbar .languageSwitch {
+  display: inline-flex !important;
+  flex: 0 0 auto;
+  flex-direction: row !important;
+  align-items: center;
+  height: 27px;
+  padding: 2px;
+  gap: 2px;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  background: var(--panel-solid);
+}
+
+.dockExecutionToolbar .languageSwitch button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  height: 21px;
+  min-width: 43px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.dockExecutionToolbar .languageSwitch button.languageActive {
+  background: #205b43;
+  color: #e5f2eb;
+}
+
+.dockExecutionToolbar .toolbarMoreButton {
+  display: inline-flex !important;
+  flex: 0 0 27px;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.dockExecutionToolbar .toolbarMoreButton:hover {
+  border-color: var(--border-strong);
+  background: var(--panel-hover);
+  color: var(--text);
+}
+
+.dockExecutionToolbar .newMenu {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 6px);
+  right: 0;
+  left: auto;
+  min-width: 180px;
+  padding: 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  background: var(--panel-raised);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+}
+
+.dockExecutionToolbar .newMenu button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  min-height: 30px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.dockExecutionToolbar .newMenu button:hover:not(:disabled) {
+  background: var(--panel-hover);
+}
+
+.dockExecutionToolbar .moreActionsMenu {
+  right: 0;
+  left: auto;
+}
+
+@media (max-width: 900px) {
+  .dockExecutionToolbar {
+    gap: 6px !important;
+    padding-inline: 7px !important;
+  }
+
+  .dockExecutionToolbar > .toolbarExecutionLeft,
+  .dockExecutionToolbar > .toolbarExecutionRight {
+    gap: 4px;
+  }
+
+  .dockExecutionToolbar .sqlLimitGroup {
+    display: none !important;
+  }
+}
+
+@media (max-width: 680px) {
+  .dockExecutionToolbar {
+    overflow-x: auto !important;
+  }
+
+  .dockExecutionToolbar > .toolbarExecutionLeft,
+  .dockExecutionToolbar > .toolbarExecutionRight {
+    flex: 0 0 auto !important;
+  }
+}
+
+/* =========================================================
+   FINAL COMPACT EXECUTION CONTROLS
+   Slightly reduce every toolbar control while preserving the
+   38px toolbar row, grouping, and click targets' usability.
+   ========================================================= */
+.dockExecutionToolbar .toolbarExecutionLeft,
+.dockExecutionToolbar .toolbarExecutionRight {
+  gap: 6px !important;
+}
+
+.dockExecutionToolbar .toolbarRunSplit,
+.dockExecutionToolbar .newMenuWrap,
+.dockExecutionToolbar .runMenuWrap {
+  height: 24px !important;
+}
+
+.dockExecutionToolbar .toolbarRunSplit .runPrimary {
+  height: 24px !important;
+  min-height: 24px !important;
+  padding: 0 9px !important;
+  gap: 5px !important;
+  font-size: 10px !important;
+  line-height: 1 !important;
+}
+
+.dockExecutionToolbar .toolbarRunSplit .runPrimary svg {
+  width: 10px !important;
+  height: 10px !important;
+}
+
+.dockExecutionToolbar .toolbarRunSplit .runDropdownButton {
+  width: 21px !important;
+  min-width: 21px !important;
+  height: 24px !important;
+  min-height: 24px !important;
+}
+
+.dockExecutionToolbar .toolbarRunSplit .runDropdownButton svg {
+  width: 10px !important;
+  height: 10px !important;
+}
+
+.dockExecutionToolbar .toolbarSecondary,
+.dockExecutionToolbar .newMenuTrigger {
+  height: 24px !important;
+  min-height: 24px !important;
+  padding: 0 8px !important;
+  gap: 5px !important;
+  font-size: 10px !important;
+  line-height: 1 !important;
+  border-radius: 3px !important;
+}
+
+.dockExecutionToolbar .toolbarSecondary svg,
+.dockExecutionToolbar .newMenuTrigger svg {
+  width: 10px !important;
+  height: 10px !important;
+}
+
+.dockExecutionToolbar .toolbarDivider {
+  height: 16px !important;
+  margin: 0 2px !important;
+}
+
+.dockExecutionToolbar .sqlLimitGroup {
+  height: 24px !important;
+  gap: 4px !important;
+  margin-left: 2px !important;
+}
+
+.dockExecutionToolbar .toolbarLabel {
+  font-size: 9px !important;
+}
+
+.dockExecutionToolbar .sqlLimitGroup .limitSelect {
+  height: 24px !important;
+  min-height: 24px !important;
+  padding: 0 6px !important;
+  font-size: 10px !important;
+  border-radius: 3px !important;
+}
+
+.dockExecutionToolbar .languageSwitch {
+  height: 24px !important;
+  padding: 2px !important;
+  gap: 1px !important;
+  border-radius: 4px !important;
+}
+
+.dockExecutionToolbar .languageSwitch button {
+  height: 18px !important;
+  min-width: 38px !important;
+  padding: 0 7px !important;
+  font-size: 9px !important;
+  line-height: 1 !important;
+  border-radius: 2px !important;
+}
+
+.dockExecutionToolbar .toolbarMoreButton {
+  flex-basis: 23px !important;
+  width: 23px !important;
+  height: 24px !important;
+  border-radius: 3px !important;
+}
+
+.dockExecutionToolbar .toolbarMoreButton svg {
+  width: 13px !important;
+  height: 13px !important;
+}
+
+/* =========================================================
+   TREE CONNECTORS — restore the approved straight dotted branches
+   Keep the existing rails and all row geometry. Replace only the
+   curved SVG elbows and arrowheads on tool and column child rows.
+   ========================================================= */
+.explorer .datasetToolsList .datasetNavigationButton::before,
+.explorer .datasetColumnList .columnNode::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  z-index: 8 !important;
+  top: 50% !important;
+  left: -15px !important;
+  width: 14px !important;
+  height: 0 !important;
+  box-sizing: border-box !important;
+  border: 0 !important;
+  border-top: 1px dotted #aebfb4 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  background-image: none !important;
+  transform: none !important;
+  pointer-events: none !important;
+}
+
+.explorer .datasetToolsList .datasetNavigationButton::after,
+.explorer .datasetColumnList .columnNode::after {
+  content: none !important;
+  display: none !important;
+}
+
+.explorer .datasetToolsList .datasetNavigationButtonActive::before {
+  border-top-color: #62dfa5 !important;
+}
+
+/* =====================================================
+   EXPLORER / WORKSPACE HEADER ALIGNMENT
+   ===================================================== */
+
+/* First row: Explorer title aligns with Query/Python tabs */
+.explorerReferenceHeader,
+.tabBar {
+  box-sizing: border-box !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  max-height: 38px !important;
+  flex: 0 0 38px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Second row: Explorer navigation aligns with editor header */
+.explorerReferenceTabs,
+.editorHeader {
+  box-sizing: border-box !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  flex: 0 0 32px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Keep tab labels vertically centred */
+.explorerReferenceTab,
+.explorerReferenceTabActive {
+  height: 100% !important;
+  min-height: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+
+/* =========================================================
+   EXPLORER COLUMN ROWS — checkbox / name / type alignment
+   Fixes the three-child row introduced for multi-column selection.
+   Keeps the existing row height, tree connectors, colours and spacing.
+   ========================================================= */
+.explorer .datasetColumnList .columnNode {
+  display: grid !important;
+  grid-template-columns: 14px minmax(0, 1fr) minmax(42px, auto) !important;
+  align-items: center !important;
+  column-gap: 7px !important;
+  min-width: 0 !important;
+  overflow: visible !important;
+}
+
+/* The selection control occupies its own narrow first column. */
+.explorer .datasetColumnList .columnNode > input[type="checkbox"],
+.explorer .datasetColumnList .columnNode > .columnCheckbox,
+.explorer .datasetColumnList .columnNode > [role="checkbox"] {
+  grid-column: 1 !important;
+  justify-self: start !important;
+  align-self: center !important;
+  flex: 0 0 13px !important;
+  width: 13px !important;
+  min-width: 13px !important;
+  max-width: 13px !important;
+  height: 13px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Keep the column name visible in the flexible middle track. */
+.explorer .datasetColumnList .columnNode .columnName {
+  grid-column: 2 !important;
+  display: block !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  color: #cbd4ce !important;
+  font-size: 10.5px !important;
+  line-height: 1.25 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+/* Keep the data type in a compact, right-aligned final track. */
+.explorer .datasetColumnList .columnNode .typeLabel {
+  grid-column: 3 !important;
+  justify-self: end !important;
+  min-width: 0 !important;
+  max-width: 58px !important;
+  margin-left: 0 !important;
+  overflow: hidden !important;
+  color: #9eada3 !important;
+  font-size: 9.5px !important;
+  line-height: 1.15 !important;
+  text-align: right !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+/* =========================================================
+   PYTHON OUTPUT — MATPLOTLIB CHART GALLERY
+   The gallery owns vertical scrolling. Individual chart cards
+   never shrink, and images retain their natural aspect ratio.
+   ========================================================= */
+
+.results > .consoleOutput:has(+ .pythonChartsViewport) {
+  flex: 0 0 auto !important;
+  min-height: 24px !important;
+  max-height: 28% !important;
+  overflow: auto !important;
+}
+
+.pythonChartsViewport {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  background: #1e1e1e;
+}
+
+.pythonChartCard {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  padding: 14px 16px 18px;
+  box-sizing: border-box;
+  background: #1e1e1e;
+  border-bottom: 1px solid #343434;
+}
+
+.pythonChartCard:last-child {
+  border-bottom: 0;
+}
+
+.pythonChartLabel {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto 9px;
+  color: #a7afa9;
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.pythonChartImage {
+  display: block;
+  flex: 0 0 auto;
+  width: min(100%, 1100px);
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  margin: 0 auto;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #fff;
+}
+
+@media (max-width: 650px) {
+  .pythonChartCard {
+    padding: 10px 9px 13px;
+  }
+}

@@ -6,8 +6,12 @@ import BlogHeader from "@/components/blog/BlogHeader";
 import BlogFooter from "@/components/blog/BlogFooter";
 import ArticleCard from "@/components/blog/ArticleCard";
 
-import { DEMO_ARTICLES } from "@/lib/blog/demo-data";
-import type { BlogAuthor } from "@/features/blog/domain/types";
+import { createSupabasePublicClient } from "@/lib/blog/supabase-public";
+import type {
+  ArticleSummary,
+  BlogAuthor,
+  BlogCategory,
+} from "@/features/blog/domain/types";
 
 import styles from "./author-page.module.css";
 
@@ -15,33 +19,181 @@ interface AuthorPageProps {
   params: Promise<{ slug: string }>;
 }
 
-function getAuthors(): BlogAuthor[] {
-  const authors = new Map<string, BlogAuthor>();
-
-  for (const article of DEMO_ARTICLES) {
-    const author = article.author;
-
-    if (!authors.has(author.slug)) {
-      authors.set(author.slug, author);
-    } else {
-      const existing = authors.get(author.slug)!;
-
-      if (!existing.bio && author.bio) {
-        authors.set(author.slug, {
-          ...existing,
-          bio: author.bio,
-        });
-      }
-    }
-  }
-
-  return Array.from(authors.values());
+interface JournalProfileRecord {
+  id: string;
+  username: string | null;
+  display_name: string | null;
+  avatar_url: string | null;
+  bio: string | null;
 }
 
-export function generateStaticParams() {
-  return getAuthors().map((author) => ({
-    slug: author.slug,
+interface JournalArticleRecord {
+  id: string;
+  author_id: string;
+  title: string;
+  slug: string;
+  excerpt: string | null;
+  cover_image_url: string | null;
+  reading_time: number | null;
+  featured: boolean | null;
+  views_count: number | null;
+  published_at: string | null;
+  created_at: string;
+}
+
+interface JournalCategoryRecord {
+  id: string;
+  name: string;
+  slug: string;
+  description: string | null;
+}
+
+interface ArticleCategoryRecord {
+  article_id: string;
+  category_id: string;
+}
+
+export const dynamic = "force-dynamic";
+
+async function getAuthorPageData(slug: string): Promise<{
+  author: BlogAuthor;
+  articles: ArticleSummary[];
+} | null> {
+  const supabase = createSupabasePublicClient();
+
+  const { data: profileData, error: profileError } = await supabase
+    .from("profiles")
+    .select("id, username, display_name, avatar_url, bio")
+    .eq("username", slug)
+    .maybeSingle();
+
+  if (profileError) {
+    console.error("Failed to load Journal author:", profileError);
+    throw new Error("Unable to load this Journal author.");
+  }
+
+  if (!profileData) {
+    return null;
+  }
+
+  const profile = profileData as JournalProfileRecord;
+
+  const author: BlogAuthor = {
+    id: profile.id,
+    name:
+      profile.display_name?.trim() ||
+      profile.username?.trim() ||
+      "HackersHarbor Editorial",
+    slug: profile.username?.trim() || slug,
+    bio: profile.bio?.trim() || "",
+    avatarUrl: profile.avatar_url || null,
+  };
+
+  const {
+    data: articleData,
+    error: articleError,
+  } = await supabase
+    .from("journal_articles")
+    .select(
+      "id, author_id, title, slug, excerpt, cover_image_url, reading_time, featured, views_count, published_at, created_at"
+    )
+    .eq("author_id", profile.id)
+    .eq("status", "published")
+    .not("published_at", "is", null)
+    .order("published_at", { ascending: false });
+
+  if (articleError) {
+    console.error("Failed to load author articles:", articleError);
+    throw new Error("Unable to load this author's articles.");
+  }
+
+  const articleRecords = (articleData || []) as JournalArticleRecord[];
+
+  if (articleRecords.length === 0) {
+    return {
+      author,
+      articles: [],
+    };
+  }
+
+  const articleIds = articleRecords.map((article) => article.id);
+
+  const [
+    { data: categoryData, error: categoryError },
+    { data: articleCategoryData, error: articleCategoryError },
+  ] = await Promise.all([
+    supabase
+      .from("journal_categories")
+      .select("id, name, slug, description"),
+
+    supabase
+      .from("journal_article_categories")
+      .select("article_id, category_id")
+      .in("article_id", articleIds),
+  ]);
+
+  if (categoryError) {
+    console.error("Failed to load Journal categories:", categoryError);
+    throw new Error("Unable to load article categories.");
+  }
+
+  if (articleCategoryError) {
+    console.error(
+      "Failed to load article category relationships:",
+      articleCategoryError
+    );
+    throw new Error("Unable to load article categories.");
+  }
+
+  const categories = (categoryData || []) as JournalCategoryRecord[];
+  const articleCategoryLinks =
+    (articleCategoryData || []) as ArticleCategoryRecord[];
+
+  const categoryMap = new Map<string, BlogCategory>(
+    categories.map((category) => [
+      category.id,
+      {
+        id: category.id,
+        name: category.name,
+        slug: category.slug,
+        description: category.description || "",
+      },
+    ])
+  );
+
+  const articleCategoriesMap = new Map<string, BlogCategory[]>();
+
+  for (const link of articleCategoryLinks) {
+    const category = categoryMap.get(link.category_id);
+
+    if (!category) {
+      continue;
+    }
+
+    const existing =
+      articleCategoriesMap.get(link.article_id) || [];
+
+    existing.push(category);
+    articleCategoriesMap.set(link.article_id, existing);
+  }
+
+  const articles: ArticleSummary[] = articleRecords.map((article) => ({
+    id: article.id,
+    title: article.title,
+    slug: article.slug,
+    excerpt: article.excerpt || "",
+    coverImage: article.cover_image_url || null,
+    author,
+    categories: articleCategoriesMap.get(article.id) || [],
+    readingTime: Math.max(1, Number(article.reading_time) || 1),
+    publishedAt: article.published_at || article.created_at,
+    featured: article.featured ?? false,
   }));
+
+  return {
+    author,
+    articles,
+  };
 }
 
 export default async function AuthorPage({
@@ -49,21 +201,13 @@ export default async function AuthorPage({
 }: AuthorPageProps) {
   const { slug } = await params;
 
-  const author = getAuthors().find(
-    (item) => item.slug === slug
-  );
+  const pageData = await getAuthorPageData(slug);
 
-  if (!author) {
+  if (!pageData) {
     notFound();
   }
 
-  const articles = DEMO_ARTICLES.filter(
-    (article) => article.author.slug === author.slug
-  ).sort(
-    (a, b) =>
-      new Date(b.publishedAt).getTime() -
-      new Date(a.publishedAt).getTime()
-  );
+  const { author, articles } = pageData;
 
   return (
     <main className={styles.page}>
@@ -210,3 +354,4 @@ export default async function AuthorPage({
     </main>
   );
 }
+

@@ -1,12 +1,17 @@
-
-import Link from "next/link";
+﻿import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import BlogHeader from "@/components/blog/BlogHeader";
 import BlogFooter from "@/components/blog/BlogFooter";
 import ArticleCard from "@/components/blog/ArticleCard";
 
-import { DEMO_ARTICLES } from "@/lib/blog/demo-data";
+import { createSupabasePublicClient } from "@/lib/blog/supabase-public";
+import type {
+  ArticleSummary,
+  BlogAuthor,
+  BlogCategory,
+} from "@/features/blog/domain/types";
+
 import {
   BLOG_TOPICS,
   getCategoriesForTopic,
@@ -18,11 +23,40 @@ interface TopicPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export function generateStaticParams() {
-  return BLOG_TOPICS.map((topic) => ({
-    slug: topic.slug,
-  }));
+interface JournalArticleRecord {
+  id: string;
+  author_id: string;
+  title: string;
+  slug: string;
+  excerpt: string | null;
+  cover_image_url: string | null;
+  reading_time: number | null;
+  featured: boolean | null;
+  published_at: string | null;
+  created_at: string;
 }
+
+interface JournalCategoryRecord {
+  id: string;
+  name: string;
+  slug: string;
+  description: string | null;
+}
+
+interface ArticleCategoryRecord {
+  article_id: string;
+  category_id: string;
+}
+
+interface JournalProfileRecord {
+  id: string;
+  username: string | null;
+  display_name: string | null;
+  avatar_url: string | null;
+  bio: string | null;
+}
+
+export const dynamic = "force-dynamic";
 
 export default async function TopicPage({
   params,
@@ -37,17 +71,211 @@ export default async function TopicPage({
     notFound();
   }
 
+  const supabase = createSupabasePublicClient();
+
+  // 1. Load published articles and available categories.
+  const [
+    { data: articleData, error: articlesError },
+    { data: categoryData, error: categoriesError },
+  ] = await Promise.all([
+    supabase
+      .from("journal_articles")
+      .select(`
+        id,
+        author_id,
+        title,
+        slug,
+        excerpt,
+        cover_image_url,
+        reading_time,
+        featured,
+        published_at,
+        created_at
+      `)
+      .eq("status", "published")
+      .not("published_at", "is", null)
+      .order("published_at", { ascending: false })
+      .limit(50),
+
+    supabase
+      .from("journal_categories")
+      .select("id, name, slug, description"),
+  ]);
+
+  if (articlesError) {
+    console.error(
+      "Journal topic article loading error:",
+      articlesError
+    );
+    throw new Error("Unable to load topic articles.");
+  }
+
+  if (categoriesError) {
+    console.error(
+      "Journal topic category loading error:",
+      categoriesError
+    );
+    throw new Error("Unable to load journal categories.");
+  }
+
+  const publishedArticles = (
+    articleData ?? []
+  ) as JournalArticleRecord[];
+
+  const allCategories = (
+    categoryData ?? []
+  ) as JournalCategoryRecord[];
+
+  // 2. Load category relationships for the published articles.
+  const articleIds = publishedArticles.map(
+    (article) => article.id
+  );
+
+  let articleCategoryLinks: ArticleCategoryRecord[] = [];
+
+  if (articleIds.length > 0) {
+    const {
+      data: relationshipData,
+      error: relationshipsError,
+    } = await supabase
+      .from("journal_article_categories")
+      .select("article_id, category_id")
+      .in("article_id", articleIds);
+
+    if (relationshipsError) {
+      console.error(
+        "Journal topic category relationship error:",
+        relationshipsError
+      );
+      throw new Error(
+        "Unable to load article category relationships."
+      );
+    }
+
+    articleCategoryLinks = (
+      relationshipData ?? []
+    ) as ArticleCategoryRecord[];
+  }
+
+  // 3. Build the category lookup.
+  const categoryMap = new Map<string, BlogCategory>(
+    allCategories.map((category) => [
+      category.id,
+      {
+        id: category.id,
+        name: category.name,
+        slug: category.slug,
+        description: category.description ?? "",
+      },
+    ])
+  );
+
+  // 4. Load author profiles.
+  const authorIds = [
+    ...new Set(
+      publishedArticles.map((article) => article.author_id)
+    ),
+  ];
+
+  const authorMap = new Map<string, BlogAuthor>();
+
+  if (authorIds.length > 0) {
+    const {
+      data: profileData,
+      error: profilesError,
+    } = await supabase
+      .from("profiles")
+      .select("id, username, display_name, avatar_url, bio")
+      .in("id", authorIds);
+
+    if (profilesError) {
+      console.error(
+        "Journal topic author profile loading error:",
+        profilesError
+      );
+    } else {
+      const profiles = (
+        profileData ?? []
+      ) as JournalProfileRecord[];
+
+      for (const profile of profiles) {
+        const authorName =
+          profile.display_name?.trim() ||
+          profile.username?.trim() ||
+          "HackersHarbor Editorial";
+
+        const authorSlug =
+          profile.username?.trim() ||
+          "hackersharbor-editorial";
+
+        authorMap.set(profile.id, {
+          id: profile.id,
+          name: authorName,
+          slug: authorSlug,
+          bio: profile.bio ?? null,
+          avatarUrl: profile.avatar_url ?? null,
+        });
+      }
+    }
+  }
+
+  // 5. Convert database records into ArticleSummary objects.
+  const articles: ArticleSummary[] = publishedArticles.map(
+    (article) => {
+      const articleCategories = articleCategoryLinks
+        .filter(
+          (link) => link.article_id === article.id
+        )
+        .map((link) =>
+          categoryMap.get(link.category_id)
+        )
+        .filter(
+          (category): category is BlogCategory =>
+            category !== undefined
+        );
+
+      const author: BlogAuthor =
+        authorMap.get(article.author_id) ?? {
+          id: article.author_id,
+          name: "HackersHarbor Editorial",
+          slug: "hackersharbor-editorial",
+          bio: null,
+          avatarUrl: null,
+        };
+
+      return {
+        id: article.id,
+        title: article.title,
+        slug: article.slug,
+        excerpt: article.excerpt ?? "",
+        coverImage: article.cover_image_url ?? null,
+        author,
+        categories: articleCategories,
+        readingTime: Math.max(
+          1,
+          Number(article.reading_time ?? 1)
+        ),
+        publishedAt:
+          article.published_at ?? article.created_at,
+        featured: article.featured ?? false,
+      };
+    }
+  );
+
+  // 6. Preserve the existing topic/category matching behavior.
   const categories = getCategoriesForTopic(topic);
 
-  const relatedArticles = DEMO_ARTICLES.filter((article) => {
+  const relatedArticles = articles.filter((article) => {
     const articleCategorySlugs = article.categories.map(
       (category) => category.slug
     );
 
-    const matchesTopic = articleCategorySlugs.includes(topic.slug);
+    const matchesTopic =
+      articleCategorySlugs.includes(topic.slug);
 
-    const matchesCategory = articleCategorySlugs.some((categorySlug) =>
-      topic.categorySlugs.includes(categorySlug)
+    const matchesCategory = articleCategorySlugs.some(
+      (categorySlug) =>
+        topic.categorySlugs.includes(categorySlug)
     );
 
     return matchesTopic || matchesCategory;

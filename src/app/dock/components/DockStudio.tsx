@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import {
 
@@ -13,6 +13,14 @@ import {
   Database,
 
   FileCode2,
+
+  FlaskConical,
+
+  ChartNoAxesCombined,
+
+  Network,
+
+  ClipboardCheck,
 
   Layers,
 
@@ -30,6 +38,8 @@ import {
 
   Sparkles,
 
+  SquareTerminal,
+
   Table2,
 
 } from "lucide-react";
@@ -41,11 +51,40 @@ import type { StudioSection } from "../types/navigation";
 import styles from "./dock.module.css";
 
 import DataExplorer from "../features/explorer/DataExplorer";
+import EDAWorkspace from "../features/explorer/EDAWorkspace";
+
+import StatisticsWorkbench from "../features/statistics/StatisticsWorkbench";
+
+import MachineLearningWorkbench from "../features/machine-learning/MachineLearningWorkbench";
+
+import PythonMLWorkbench from "../features/python-ml/PythonMLWorkbench";
+
+import EDADashboard from "../features/dashboards/eda/EDADashboard";
+
+import DataQualityDashboard from "../features/dashboards/data-quality/DataQualityDashboard";
+
+import MachineLearningDashboard from "../features/dashboards/machine-learning/MachineLearningDashboard";
+
+import DeepLearningDashboard from "../features/dashboards/deep-learning/DeepLearningDashboard";
+
+import AIEvaluationDashboard from "../features/dashboards/ai-evaluation/AIEvaluationDashboard";
+
 import { useDatasets } from "../hooks/useDatasets";
+import { datasetRegistry } from "../services/datasets/DatasetRegistry";
 
 import DockSidebar from "./DockSidebar";
 
 import OverviewContent from "./OverviewContent";
+
+type MLWorkbenchSelectionRequest = {
+
+  type: "experiment" | "model";
+
+  id: string;
+
+  requestId: number;
+
+};
 
 const sectionIcons: Record<StudioSection, typeof Activity> = {
 
@@ -53,15 +92,32 @@ const sectionIcons: Record<StudioSection, typeof Activity> = {
 
   explorer: Table2,
 
+  "sql-editor": SquareTerminal,
+
+  "python-editor": FileCode2,
+
   notebooks: FileCode2,
 
   statistics: BarChart3,
+  "eda-workspace": ChartNoAxesCombined,
+
+  eda: FlaskConical,
+
+  "data-quality": ShieldCheck,
+
+  "machine-learning-dashboard": ChartNoAxesCombined,
 
   "machine-learning": Sparkles,
 
+  "python-ml": FileCode2,
+
   "deep-learning": Layers,
 
+  "deep-learning-dashboard": Network,
+
   "ai-evaluation": ShieldCheck,
+
+  "ai-evaluation-dashboard": ClipboardCheck,
 
   settings: Settings,
 
@@ -73,26 +129,64 @@ const sectionDescriptions: Record<StudioSection, string> = {
 
   explorer: "Inspect datasets, understand schemas, and validate data quality.",
 
+  "sql-editor": "Write, execute, and explore SQL queries against your datasets.",
+
+  "python-editor": "Write and execute Python code against your datasets.",
+
   notebooks: "Explore data with executable Python and SQL notebooks.",
 
   statistics: "Understand distributions, relationships, and statistical evidence.",
+  "eda-workspace": "Profile datasets, inspect statistics, and explore correlations.",
+
+  eda: "Explore distributions, missing values, correlations, and relationships.",
+
+  "data-quality": "Monitor data quality, investigate issues, and review scan findings.",
+
+  "machine-learning-dashboard": "Review machine-learning experiments, models, and performance.",
 
   "machine-learning": "Build, compare, and evaluate machine-learning models.",
 
+  "python-ml": "Build and execute machine-learning workflows with Python.",
+
   "deep-learning": "Track training runs, model behavior, and experiments.",
 
+  "deep-learning-dashboard": "Review deep-learning experiments, architectures, and training activity.",
+
   "ai-evaluation": "Evaluate model responses against measurable criteria.",
+
+  "ai-evaluation-dashboard": "Review evaluation runs, test cases, and model quality.",
 
   settings: "Configure your Dock workspace preferences.",
 
 };
 
 export default function DockStudio() {
+
   const { datasets } = useDatasets();
+
+  const [dashboardDatasetId, setDashboardDatasetId] = useState<string | null>(null);
+
+  useEffect(() => {
+
+    if (datasets.length === 0) {
+
+      setDashboardDatasetId(null);
+
+      return;
+
+    }
+
+    if (!dashboardDatasetId || !datasets.some((dataset) => dataset.id === dashboardDatasetId)) {
+
+      setDashboardDatasetId(datasets[0].id);
+
+    }
+
+  }, [datasets, dashboardDatasetId]);
 
   const [activeSection, setActiveSection] =
 
-    useState<StudioSection>("explorer");
+    useState<StudioSection>("overview");
 
   const [sidebarCollapsed, setSidebarCollapsed] = useState(true);
 
@@ -104,7 +198,187 @@ export default function DockStudio() {
 
   const [workspaceMenuOpen, setWorkspaceMenuOpen] = useState(false);
 
+  const [activeNavSection, setActiveNavSection] = useState<StudioSection>("overview");
+
+  const [sqlEditorRequest, setSqlEditorRequest] = useState(0);
+
+  const [pythonEditorRequest, setPythonEditorRequest] = useState(0);
+
   const searchInputRef = useRef<HTMLInputElement>(null);
+
+  const [mlSelectionRequest, setMlSelectionRequest] =
+
+    useState<(MLWorkbenchSelectionRequest & { datasetId: string | null }) | null>(null);
+
+  const openMLWorkbenchRecord = useCallback(
+
+    (type: "experiment" | "model", id: string) => {
+
+      setMlSelectionRequest({
+
+        type,
+
+        id,
+
+        requestId: Date.now(),
+
+        datasetId: dashboardDatasetId,
+
+      });
+
+      setActiveNavSection("machine-learning");
+
+      setActiveSection("machine-learning");
+
+      setSidebarCollapsed(false);
+
+      setMobileSidebarOpen(false);
+
+      setSearchOpen(false);
+
+      setSearchQuery("");
+
+      setWorkspaceMenuOpen(false);
+
+    },
+
+    [dashboardDatasetId],
+
+  );
+
+  useEffect(() => {
+
+    const handleMLWorkbenchRequest = (
+
+      event: Event,
+
+    ) => {
+
+      const customEvent = event as CustomEvent<
+
+        MLWorkbenchSelectionRequest & { datasetId?: string | null }
+
+      >;
+
+      const request = customEvent.detail;
+
+      if (!request || !request.id || !request.requestId) return;
+
+      setMlSelectionRequest({
+
+        type: request.type,
+
+        id: request.id,
+
+        requestId: request.requestId,
+
+        datasetId: request.datasetId ?? null,
+
+      });
+
+      if (request.datasetId) {
+
+        setDashboardDatasetId(request.datasetId);
+
+      }
+
+      setActiveNavSection("machine-learning");
+
+      setActiveSection("machine-learning");
+
+      setSidebarCollapsed(false);
+
+      setMobileSidebarOpen(false);
+
+      setSearchOpen(false);
+
+      setSearchQuery("");
+
+      setWorkspaceMenuOpen(false);
+
+    };
+
+    window.addEventListener(
+
+      "hackersharbor:ml-open-workbench",
+
+      handleMLWorkbenchRequest,
+
+    );
+
+    return () => {
+
+      window.removeEventListener(
+
+        "hackersharbor:ml-open-workbench",
+
+        handleMLWorkbenchRequest,
+
+      );
+
+    };
+
+  }, []);
+
+  // A blog article stores its Python or SQL snippet before navigating to /dock.
+
+  // Open the Explorer immediately when that handoff exists so DataExplorer
+
+  // mounts and can consume the snippet into the appropriate editor tab.
+
+  useEffect(() => {
+
+    const storageKey = "hackersharbor:dock:blog-snippet:v1";
+
+    try {
+
+      const rawSnippet = window.sessionStorage.getItem(storageKey);
+
+      if (!rawSnippet) return;
+
+      const snippet = JSON.parse(rawSnippet) as {
+
+        code?: unknown;
+
+        language?: unknown;
+
+      };
+
+      if (
+
+        typeof snippet.code !== "string" ||
+
+        !snippet.code.trim() ||
+
+        snippet.code.length > 100_000 ||
+
+        (snippet.language !== "sql" && snippet.language !== "python")
+
+      ) {
+
+        return;
+
+      }
+
+      setActiveSection("explorer");
+
+      setActiveNavSection(
+
+        snippet.language === "sql" ? "sql-editor" : "python-editor"
+
+      );
+
+      setSidebarCollapsed(true);
+
+      setMobileSidebarOpen(false);
+
+    } catch (error) {
+
+      console.error("Could not read the blog code handoff:", error);
+
+    }
+
+  }, []);
 
   useEffect(() => {
 
@@ -170,15 +444,35 @@ export default function DockStudio() {
 
   }, [searchQuery]);
 
+  const handleActiveEditorChange = useCallback(
+
+    (section: StudioSection) => {
+
+      setActiveNavSection(section);
+
+    },
+
+    [],
+
+  );
+
   function navigate(section: StudioSection) {
 
-    setActiveSection(section);
+    // SQL Editor is a navigation shortcut into the SQL editor already owned by Data Explorer.
 
-    // Keep the main navigation compact while entering the Data Explorer workspace.*
+    // Keep the Explorer mounted so its query tabs, editor state, and results remain intact.
 
-    // Other Dock sections expand it so their labels remain easy to scan.*
+    setActiveNavSection(section);
 
-    setSidebarCollapsed(section === "explorer");
+    if (section === "sql-editor") setSqlEditorRequest((current) => current + 1);
+
+    if (section === "python-editor") setPythonEditorRequest((current) => current + 1);
+
+    const isEditorShortcut = section === "sql-editor" || section === "python-editor";
+
+    setActiveSection(isEditorShortcut ? "explorer" : section);
+
+    setSidebarCollapsed(section === "explorer" || isEditorShortcut);
 
     setMobileSidebarOpen(false);
 
@@ -404,7 +698,7 @@ export default function DockStudio() {
 
         <DockSidebar
 
-          activeSection={activeSection}
+          activeSection={activeNavSection}
 
           collapsed={sidebarCollapsed}
 
@@ -442,7 +736,7 @@ export default function DockStudio() {
 
           >
 
-            {activeSection !== "explorer" && (
+            {activeSection !== "explorer" && activeSection !== "machine-learning-dashboard" && (
 
               <div className={styles.pageHeading}>
 
@@ -494,13 +788,88 @@ export default function DockStudio() {
 
               >
 
-                <DataExplorer />
+                <DataExplorer
+
+                  openSqlEditorRequest={sqlEditorRequest}
+
+                  openPythonEditorRequest={pythonEditorRequest}
+
+                  onActiveEditorChange={handleActiveEditorChange}
+
+                />
 
               </div>
 
             ) : activeSection === "overview" ? (
 
               <OverviewContent onNavigate={navigate} />
+
+            ) : activeSection === "statistics" ? (
+
+              <StatisticsWorkbench />
+
+            ) : activeSection === "machine-learning" ? (
+
+              <MachineLearningWorkbench selectionRequest={mlSelectionRequest} />
+
+            ) : activeSection === "python-ml" ? (
+
+              <PythonMLWorkbench />
+
+            ) : activeSection === "eda-workspace" ? (
+              <EDAWorkspace
+                datasetName={
+                  datasets.find((dataset) => dataset.id === dashboardDatasetId)?.name ??
+                  "No dataset selected"
+                }
+                rows={
+                  dashboardDatasetId
+                    ? datasetRegistry.getRows(dashboardDatasetId) ?? []
+                    : []
+                }
+                columns={
+                  datasets.find((dataset) => dataset.id === dashboardDatasetId)
+                    ?.columns.map((column) =>
+                      typeof column === "string" ? column : column.name
+                    ) ?? []
+                }
+              />
+            ) : activeSection === "eda" ? (
+              <EDADashboard selectedDatasetId={dashboardDatasetId} onDatasetChange={setDashboardDatasetId} />
+
+            ) : activeSection === "data-quality" ? (
+
+              <DataQualityDashboard selectedDatasetId={dashboardDatasetId} onDatasetChange={setDashboardDatasetId} />
+
+            ) : activeSection === "machine-learning-dashboard" ? (
+
+              <MachineLearningDashboard
+
+                selectedDatasetId={dashboardDatasetId}
+
+                onDatasetChange={setDashboardDatasetId}
+
+                onOpenExperiment={(experimentId) =>
+
+                  openMLWorkbenchRecord("experiment", experimentId)
+
+                }
+
+                onOpenModel={(modelId) =>
+
+                  openMLWorkbenchRecord("model", modelId)
+
+                }
+
+              />
+
+            ) : activeSection === "deep-learning-dashboard" ? (
+
+              <DeepLearningDashboard selectedDatasetId={dashboardDatasetId} onDatasetChange={setDashboardDatasetId} />
+
+            ) : activeSection === "ai-evaluation-dashboard" ? (
+
+              <AIEvaluationDashboard selectedDatasetId={dashboardDatasetId} onDatasetChange={setDashboardDatasetId} />
 
             ) : (
 
@@ -796,11 +1165,9 @@ function SectionPlaceholder({
 
 }) {
 
-  const sectionCopy: Record<
+  const sectionCopy: Partial<
 
-    Exclude<StudioSection, "overview">,
-
-    { title: string; description: string; icon: typeof Database }
+    Record<Exclude<StudioSection, "overview">, { title: string; description: string; icon: typeof Database }>
 
   > = {
 
@@ -811,6 +1178,26 @@ function SectionPlaceholder({
       description: "Import CSV files, inspect schemas, preview records, and review data quality.",
 
       icon: Database,
+
+    },
+
+    "sql-editor": {
+
+      title: "SQL workspace",
+
+      description: "Write, execute, and explore SQL queries against your imported datasets.",
+
+      icon: SquareTerminal,
+
+    },
+
+    "python-editor": {
+
+      title: "Python workspace",
+
+      description: "Write and execute Python code against your imported datasets.",
+
+      icon: FileCode2,
 
     },
 
@@ -876,9 +1263,9 @@ function SectionPlaceholder({
 
   };
 
-  const content =
+  const content = sectionCopy[section as Exclude<StudioSection, "overview">];
 
-    sectionCopy[section as Exclude<StudioSection, "overview">];
+  if (!content) return null;
 
   const Icon = content.icon;
 
@@ -900,39 +1287,39 @@ function SectionPlaceholder({
 
       {section === "notebooks" ? (
 
-  <div className={styles.activityEmpty}>
+        <div className={styles.activityEmpty}>
 
-    <div className={styles.activityGlyph}>
+          <div className={styles.activityGlyph}>
 
-      <FileCode2 size={20} />
+            <FileCode2 size={20} />
 
-    </div>
+          </div>
 
-    <strong>No notebooks yet</strong>
+          <strong>No notebooks yet</strong>
 
-    <p>
+          <p>
 
-      Your notebooks will appear here when notebook creation is available.
+            Your notebooks will appear here when notebook creation is available.
 
-      You will be able to organize Python, SQL, and Markdown analyses in this
+            You will be able to organize Python, SQL, and Markdown analyses in this
 
-      workspace.
+            workspace.
 
-    </p>
+          </p>
 
-    <span className={styles.comingSoon}>
+          <span className={styles.comingSoon}>
 
-      Notebook creation is not connected yet
+            Notebook creation is not connected yet
 
-    </span>
+          </span>
 
-  </div>
+        </div>
 
-) : (
+      ) : (
 
-  <span className={styles.comingSoon}>Feature integration pending</span>
+        <span className={styles.comingSoon}>Feature integration pending</span>
 
-)}
+      )}
 
       <div className={styles.featureFootnote}>
 
@@ -945,4 +1332,3 @@ function SectionPlaceholder({
   );
 
 }
-

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
 
@@ -33,8 +33,6 @@ import {
   FilePlus2,
 
   FileText,
-
-  LayoutDashboard,
 
   LoaderCircle,
 
@@ -229,6 +227,52 @@ function statusLabel(status: ArticleStatus) {
   };
 
   return labels[status];
+
+}
+
+function getErrorMessage(error: unknown): string {
+
+  if (error instanceof Error) {
+
+    return error.message;
+
+  }
+
+  if (typeof error === "string") {
+
+    return error;
+
+  }
+
+  if (error && typeof error === "object") {
+
+    const errorRecord = error as Record<string, unknown>;
+
+    const parts = [
+
+      errorRecord.message,
+
+      errorRecord.details,
+
+      errorRecord.hint,
+
+    ].filter(
+
+      (part): part is string =>
+
+        typeof part === "string" && part.trim().length > 0
+
+    );
+
+    if (parts.length > 0) {
+
+      return parts.join(" ");
+
+    }
+
+  }
+
+  return "An unexpected error occurred. Check the browser console for details.";
 
 }
 
@@ -860,7 +904,9 @@ export default function StudioClient() {
 
     setMessage("");
 
-    try {
+    let saveStage = "Preparing article";
+
+      try {
 
       const articlePayload = {
 
@@ -881,6 +927,8 @@ export default function StudioClient() {
       };
 
       let articleId = activeArticleId;
+
+      saveStage = articleId ? "Updating article" : "Creating article";
 
       if (articleId) {
 
@@ -906,33 +954,57 @@ export default function StudioClient() {
 
       } else {
 
-        const { data, error } = await supabase
+        let candidateSlug = articlePayload.slug;
+        let insertedArticleId: string | null = null;
 
-          .from("journal_articles")
+        for (let attempt = 0; attempt < 100; attempt += 1) {
+          const { data, error } = await supabase
+            .from("journal_articles")
+            .insert({
+              ...articlePayload,
+              slug: candidateSlug,
+              author_id: userId,
+            })
+            .select("id")
+            .single();
 
-          .insert({
+          if (error) {
+            const isDuplicateSlug =
+              error.code === "23505" &&
+              error.message.includes("journal_articles_slug_key");
 
-            ...articlePayload,
+            if (!isDuplicateSlug) {
+              throw error;
+            }
 
-            author_id: userId,
+            candidateSlug = `${articlePayload.slug}-${attempt + 2}`;
+            continue;
+          }
 
-          })
+          if (!data?.id) {
+            throw new Error("The draft was inserted but no article ID was returned.");
+          }
 
-          .select("id")
-
-          .single();
-
-        if (error) {
-
-          throw error;
-
+          insertedArticleId = data.id;
+          break;
         }
 
-        articleId = data.id;
+        if (!insertedArticleId) {
+          throw new Error("Could not generate a unique article URL after 100 attempts.");
+        }
 
+        articleId = insertedArticleId;
         setActiveArticleId(articleId);
 
+        if (candidateSlug !== articlePayload.slug) {
+          setForm((current) => ({
+            ...current,
+            slug: candidateSlug,
+          }));
+        }
       }
+
+      saveStage = "Deleting existing article categories";
 
       const { error: deleteError } = await supabase
 
@@ -949,6 +1021,8 @@ export default function StudioClient() {
       }
 
       if (form.categoryIds.length > 0) {
+
+        saveStage = "Inserting article categories";
 
         const { error: categoryError } = await supabase
 
@@ -974,7 +1048,33 @@ export default function StudioClient() {
 
       }
 
-      await loadArticles(userId, isEditor);
+      saveStage = "Reloading article list";
+
+      try {
+
+        await loadArticles(userId, isEditor);
+
+      } catch (refreshError) {
+
+        console.error(
+
+          "[Journal Studio] Article saved, but the article list could not refresh:",
+
+          refreshError
+
+        );
+
+        showMessage(
+
+          "Your article was saved, but the list could not refresh. Reload the workspace to see the latest list.",
+
+          "info"
+
+        );
+
+        return articleId;
+
+      }
 
       setSelectedReviewArticle(null);
 
@@ -986,13 +1086,63 @@ export default function StudioClient() {
 
     } catch (error) {
 
+      const errorInfo =
+
+        error && typeof error === "object"
+
+          ? (error as Record<string, unknown>)
+
+          : {};
+
+      const errorMessage = getErrorMessage(error);
+
+      const rawErrorDetails = (() => {
+        try {
+          if (error instanceof Error) {
+            return `${error.name}: ${error.message}\n${error.stack ?? ""}`;
+          }
+
+          if (error && typeof error === "object") {
+            return JSON.stringify(
+              error,
+              Object.getOwnPropertyNames(error),
+              2
+            ) ?? String(error);
+          }
+
+          return String(error);
+        } catch (serializationError) {
+          return `Could not serialize error: ${String(serializationError)}`;
+        }
+      })();
+
+      console.error("[Journal Studio] RAW ERROR DETAILS:\n" + rawErrorDetails);
+      console.error("[Journal Studio] SAVE STAGE:", saveStage);
+      console.error("[Journal Studio] Draft save failed:", {
+
+        stage: saveStage,
+
+        message: errorMessage,
+
+        code: errorInfo.code,
+
+        details: errorInfo.details,
+
+        hint: errorInfo.hint,
+
+        rawError:
+
+          error instanceof Error
+
+            ? error.stack ?? error.message
+
+            : JSON.stringify(error),
+
+      });
+
       showMessage(
 
-        error instanceof Error
-
-          ? error.message
-
-          : "Unable to save your draft.",
+        `Save failed during: ${saveStage}. ${errorMessage}`,
 
         "error"
 
@@ -1714,7 +1864,7 @@ export default function StudioClient() {
 
               >
 
-                Ã—
+                ×
 
               </button>
 
@@ -1948,7 +2098,7 @@ export default function StudioClient() {
 
 Begin with an introduction that explains the problem or idea.
 
-## First section
+\## First section
 
 Explain the concept clearly.
 
@@ -2066,7 +2216,7 @@ Continue with practical explanations and examples...`}
 
                         }
 
-                        placeholder="https://..."
+                        placeholder="https\://..."
 
                       />
 
@@ -2214,7 +2364,7 @@ Continue with practical explanations and examples...`}
 
                                 href={href}
 
-                                target="_blank"
+                                target="\_blank"
 
                                 rel="noreferrer"
 
@@ -2460,7 +2610,7 @@ Continue with practical explanations and examples...`}
 
                         className={`${styles.statusBadge} ${
 
-                          styles[`status_${article.status}`]
+                          styles[`status\_${article.status}`]
 
                         }`}
 
@@ -2471,36 +2621,83 @@ Continue with practical explanations and examples...`}
                       </span>
 
                       <div className={styles.articleActions}>
+
   {(article.status === "draft" ||
+
     article.status === "rejected" ||
+
     article.status === "published") && (
+
     <button
+
       type="button"
+
       onClick={() => void openArticle(article)}
+
       aria-label="Edit article"
+
       title="Edit article"
+
     >
+
       <PenLine size={15} />
+
     </button>
+
   )}
 
   {(article.status === "draft" ||
+
     article.status === "rejected") && (
+
     <button
+
       type="button"
+
       onClick={() => void deleteDraft(article.id)}
+
       aria-label="Delete draft"
+
       title="Delete draft"
+
     >
+
       <Trash2 size={15} />
+
     </button>
+
+  )}
+
+  {article.status === "published" && isEditor && (
+
+    <button
+
+      type="button"
+
+      onClick={() => void unpublishArticle(article.id)}
+
+      aria-label="Unpublish article"
+
+      title="Unpublish article"
+
+    >
+
+      <RefreshCw size={15} />
+
+    </button>
+
   )}
 
   {article.status === "in_review" && (
+
     <span className={styles.waitingLabel}>
+
       Awaiting review
+
     </span>
+
   )}
+
 </div>
 
                     </article>
@@ -2653,7 +2850,7 @@ Continue with practical explanations and examples...`}
 
                           a: ({ children, href }) => (
 
-                            <a href={href} target="_blank" rel="noreferrer">
+                            <a href={href} target="\_blank" rel="noreferrer">
 
                               {children}
 

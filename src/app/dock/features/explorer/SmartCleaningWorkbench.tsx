@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { dataQualityEngine } from "./engine/DataQualityEngine";
 import { registerDefaultDetectors } from "./engine/registerDefaultDetectors";
 import { datasetRegistry } from "../../services/datasets/DatasetRegistry";
+import { missingValueService } from "../../services/datasets/MissingValueService";
 import type { QualityIssue, Severity } from "./engine/types";
 import {
   AlertTriangle,
@@ -647,12 +648,10 @@ export default function SmartCleaningWorkbench({
     replacement: unknown;
   } | null>(null);
   const [scanVersion, setScanVersion] = useState(0);
-  const [undoSnapshot, setUndoSnapshot] = useState<{ rows: DataRow[]; label: string } | null>(null);
   const [appliedChanges, setAppliedChanges] = useState<Array<{ id: number; label: string; changed: number; at: string }>>([]);
   const [safeFixPreview, setSafeFixPreview] = useState<{ rows: DataRow[]; changed: number } | null>(null);
 
   useEffect(() => {
-    setUndoSnapshot(null);
     setAppliedChanges([]);
     setSafeFixPreview(null);
     setMissingFillPreview(null);
@@ -668,10 +667,42 @@ export default function SmartCleaningWorkbench({
     });
   }, [datasetId]);
 
-  function commitRows(nextRows: DataRow[], label: string, changed: number) {
-    // Keep one-step undo local to this workbench; the parent remains the source of truth.
+  type WorkbenchTransformation =
+    | "clean-blank-values"
+    | "trim-whitespace"
+    | "normalize-category-case"
+    | "convert-numeric-text"
+    | "clear-negative-age"
+    | "remove-duplicate-rows";
+
+  function commitRows(
+    nextRows: DataRow[],
+    label: string,
+    changed: number,
+    operation: WorkbenchTransformation,
+    column: string,
+  ) {
+    if (changed <= 0) return;
+
+    // Record the complete before/after dataset in Dock's persistent history.
+    if (operation === "remove-duplicate-rows") {
+      missingValueService.applyRowsTransformation(datasetId, {
+        operation,
+        column,
+        nextRows,
+        affectedCount: changed,
+      });
+    } else {
+      missingValueService.applyQualityTransformation(datasetId, {
+        operation,
+        column,
+        nextRows,
+        affectedCount: changed,
+      });
+    }
+
+    // Preserve the existing parent refresh path for Preview, SQL, and other panels.
     onRowsChange(nextRows);
-    setUndoSnapshot({ rows, label });
     setAppliedChanges((current) => [
       { id: Date.now(), label, changed, at: new Date().toLocaleTimeString() },
       ...current,
@@ -679,21 +710,59 @@ export default function SmartCleaningWorkbench({
     setSafeFixPreview(null);
   }
 
-  function undoLastChange() {
-    if (!undoSnapshot) return;
+  function runHistoryAction(action: "undo" | "redo") {
     try {
-      onRowsChange(undoSnapshot.rows);
-      setMessageIsWarning(false);
-      setMessage(`Undid the most recent change: ${undoSnapshot.label}.`);
-      setAppliedChanges((current) => current.slice(1));
-      setUndoSnapshot(null);
+      const entry = action === "undo"
+        ? missingValueService.undoLast(datasetId)
+        : missingValueService.redoLast(datasetId);
+
+      const updatedRows = datasetRegistry.getRows(datasetId) ?? [];
+      onRowsChange(updatedRows);
+
+      const actionLabel = entry.operation
+        .split("-")
+        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+        .join(" ");
+
+      if (action === "undo") {
+        setMessageIsWarning(false);
+        setMessage(`Undid the most recent change: ${actionLabel} in "${entry.column}".`);
+        setAppliedChanges((current) => current.slice(1));
+      } else {
+        setMessageIsWarning(false);
+        setMessage(`Redid the change: ${actionLabel} in "${entry.column}".`);
+        setAppliedChanges((current) => [
+          {
+            id: Date.now(),
+            label: `${actionLabel} in ${entry.column}`,
+            changed: entry.replacedCount,
+            at: new Date().toLocaleTimeString(),
+          },
+          ...current,
+        ].slice(0, 12));
+      }
+
       setSafeFixPreview(null);
+      setMissingFillPreview(null);
       setExpanded(null);
       setScanVersion((version) => version + 1);
     } catch (error) {
       setMessageIsWarning(true);
-      setMessage(`Could not undo the last change: ${error instanceof Error ? error.message : String(error)}`);
+      setMessage(
+        `Could not ${action}: ${error instanceof Error ? error.message : String(error)}`,
+      );
     }
+  }
+
+  const canUndo = missingValueService.canUndo(datasetId);
+  const canRedo = missingValueService.canRedo(datasetId);
+
+  function undoLastChange() {
+    runHistoryAction("undo");
+  }
+
+  function redoLastChange() {
+    runHistoryAction("redo");
   }
 
   // Run the shared Dock quality engine. Its summary is the authoritative
@@ -802,7 +871,7 @@ export default function SmartCleaningWorkbench({
     }
 
     try {
-      commitRows(nextRows, `Filled missing values in ${issue.column}`, filled);
+      commitRows(nextRows, `Filled missing values in ${issue.column}`, filled, "clean-blank-values", issue.column);
       setMessageIsWarning(false);
       setMessage(`Filled ${filled} missing cell${filled === 1 ? "" : "s"} in "${issue.column}" with ${JSON.stringify(replacement)}.`);
       setMissingFillPreview(null);
@@ -827,7 +896,7 @@ export default function SmartCleaningWorkbench({
       });
       const removed = rows.length - nextRows.length;
       if (removed > 0) {
-        commitRows(nextRows, "Removed duplicate rows", removed);
+        commitRows(nextRows, "Removed duplicate rows", removed, "remove-duplicate-rows", "All columns");
         setExpanded(null);
         setMessageIsWarning(false);
         setMessage(`Removed ${removed} duplicate row${removed === 1 ? "" : "s"}. The first occurrence of each row was kept.`);
@@ -852,7 +921,7 @@ export default function SmartCleaningWorkbench({
 
       if (changed > 0) {
         try {
-          commitRows(nextRows, `Normalized blank strings in ${issue.column}`, changed);
+          commitRows(nextRows, `Normalized blank strings in ${issue.column}`, changed, "clean-blank-values", issue.column);
           setExpanded(null);
           setMissingFillPreview(null);
           setMessageIsWarning(false);
@@ -934,7 +1003,17 @@ export default function SmartCleaningWorkbench({
 
     if (changed > 0) {
       try {
-        commitRows(nextRows, `${issue.title} in ${issue.column}`, changed);
+        commitRows(
+          nextRows,
+          `${issue.title} in ${issue.column}`,
+          changed,
+          issue.id === "whitespace" ? "trim-whitespace"
+            : issue.id === "empty" || issue.id === "placeholder" ? "clean-blank-values"
+            : issue.id === "case" ? "normalize-category-case"
+            : issue.id === "negative-age" ? "clear-negative-age"
+            : "convert-numeric-text",
+          issue.column,
+        );
       } catch (error) {
         setMessageIsWarning(true);
         setMessage(`The cleaning action ran, but the dataset update failed: ${error instanceof Error ? error.message : String(error)}`);
@@ -981,7 +1060,7 @@ export default function SmartCleaningWorkbench({
 
     if (converted > 0) {
       try {
-        commitRows(nextRows, `Standardized dates in ${issue.column}`, converted);
+        commitRows(nextRows, `Standardized dates in ${issue.column}`, converted, "convert-numeric-text", issue.column);
       } catch (error) {
         setMessageIsWarning(true);
         setMessage(`Date conversion ran, but the dataset update failed: ${error instanceof Error ? error.message : String(error)}`);
@@ -1056,7 +1135,7 @@ export default function SmartCleaningWorkbench({
             <button type="button" disabled={safeIssues.length === 0} onClick={() => {
               if (safeFixPreview) {
                 try {
-                  commitRows(safeFixPreview.rows, "Applied all safe formatting fixes", safeFixPreview.changed);
+                  commitRows(safeFixPreview.rows, "Applied all safe formatting fixes", safeFixPreview.changed, "trim-whitespace", safeIssues[0]?.column ?? columns[0]);
                   setMessageIsWarning(false);
                   setMessage(`Applied ${safeFixPreview.changed} safe formatting fix${safeFixPreview.changed === 1 ? "" : "es"}. Whitespace was trimmed and blank strings were converted to NULL.`);
                   setExpanded(null);
@@ -1085,7 +1164,38 @@ export default function SmartCleaningWorkbench({
             }} style={{ ...base.fixButton, opacity: safeIssues.length === 0 ? 0.45 : 1, cursor: safeIssues.length === 0 ? "not-allowed" : "pointer" }}>
               <CheckCircle2 size={13} /> {safeFixPreview ? `Confirm ${safeFixPreview.changed} fixes` : `Preview all safe fixes (${safeIssues.length})`}
             </button>
-            {undoSnapshot && <button type="button" onClick={undoLastChange} style={{ ...base.fixButton, border: `1px solid ${palette.border}`, color: palette.text, background: "transparent" }}>Undo last change</button>}
+            <button
+              type="button"
+              onClick={undoLastChange}
+              disabled={!canUndo}
+              style={{
+                ...base.fixButton,
+                border: `1px solid ${palette.border}`,
+                color: palette.text,
+                background: "transparent",
+                opacity: canUndo ? 1 : 0.45,
+                cursor: canUndo ? "pointer" : "not-allowed",
+              }}
+              title="Undo the most recent cleaning operation"
+            >
+              Undo
+            </button>
+            <button
+              type="button"
+              onClick={redoLastChange}
+              disabled={!canRedo}
+              style={{
+                ...base.fixButton,
+                border: `1px solid ${palette.border}`,
+                color: palette.text,
+                background: "transparent",
+                opacity: canRedo ? 1 : 0.45,
+                cursor: canRedo ? "pointer" : "not-allowed",
+              }}
+              title="Redo the most recently undone cleaning operation"
+            >
+              Redo
+            </button>
           </div>
         </div>
       </header>

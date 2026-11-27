@@ -277,7 +277,7 @@ function inferSchemaType(column: DatasetColumn, rows: Record<string, unknown>[])
   if (column.type === "date") return "date";
   if (column.type === "datetime") return "datetime";
   if (column.type === "integer") return "integer";
-  if (column.type === "float" || column.type === "number") return "number";
+  if (column.type === "float") return "number";
   if (values.length === 0) return "unknown";
   const booleanCount = values.filter((value) =>
     typeof value === "boolean" || (typeof value === "string" && /^(true|false|yes|no)$/i.test(value.trim()))

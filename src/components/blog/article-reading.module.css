@@ -1,13 +1,17 @@
 
 /*
  * HackersHarbor Blog — Article Reading Content
- * Consistent editorial typography and green accent system.
+ * Editorial typography and green accent system.
  */
 
  .content {
+  width: 100%;
+  max-width: 72ch;
+  margin-inline: auto;
   color: var(--blog-text);
-  font-family: var(--blog-sans, var(--font-sans, "Inter", system-ui, sans-serif));
-  font-size: 15px;
+  font-family: var(--font-blog-poppins, var(--blog-sans, Arial, sans-serif));
+  font-size: 16px;
+  font-weight: 400;
   line-height: 1.85;
   overflow-wrap: anywhere;
 }
@@ -25,35 +29,37 @@
 .content h3,
 .content h4 {
   color: var(--blog-text);
-  font-family: var(--blog-serif, var(--font-serif, "Fraunces", Georgia, serif));
-  font-weight: 650;
+  font-family: var(--blog-serif, var(--font-serif, Georgia, serif));
+  font-weight: 700;
   line-height: 1.3;
+  text-wrap: balance;
 }
 
 .content h1 {
-  margin: 48px 0 18px;
-  font-size: 32px;
-  letter-spacing: -0.9px;
+  margin: 48px 0 20px;
+  font-size: 34px;
+  letter-spacing: -0.045em;
 }
 
 .content h2 {
-  margin: 42px 0 15px;
-  font-size: 25px;
-  letter-spacing: -0.65px;
+  margin: 44px 0 17px;
+  font-family: inherit;
+  font-size: 27px;
+  letter-spacing: -0.035em;
 }
 
 .content h3 {
-  margin: 30px 0 12px;
-  font-family: var(--blog-sans, var(--font-sans, "Inter", system-ui, sans-serif));
-  font-size: 19px;
+  margin: 32px 0 13px;
+  font-family: inherit;
+  font-size: 21px;
   font-weight: 650;
   line-height: 1.4;
 }
 
 .content h4 {
-  margin: 25px 0 10px;
-  font-family: var(--blog-sans, var(--font-sans, "Inter", system-ui, sans-serif));
-  font-size: 16px;
+  margin: 26px 0 11px;
+  font-family: inherit;
+  font-size: 17px;
   font-weight: 700;
 }
 
@@ -62,13 +68,15 @@
    ========================================================= */
 
 .content p {
-  margin: 0 0 19px;
+  margin: 0 0 21px;
   color: var(--blog-muted);
+  font-size: inherit;
+  line-height: inherit;
 }
 
 .content strong {
   color: var(--blog-text);
-  font-weight: 700;
+  font-weight: 650;
 }
 
 .content em {
@@ -98,14 +106,15 @@
 
 .content ul,
 .content ol {
-  margin: 0 0 24px;
-  padding-left: 25px;
+  margin: 0 0 25px;
+  padding-left: 27px;
   color: var(--blog-muted);
 }
 
 .content li {
+  margin: 9px 0;
   padding-left: 5px;
-  margin: 7px 0;
+  line-height: 1.8;
 }
 
 .content li::marker {
@@ -114,8 +123,8 @@
 
 .content li > ul,
 .content li > ol {
-  margin-top: 9px;
-  margin-bottom: 10px;
+  margin-top: 10px;
+  margin-bottom: 12px;
 }
 
 /* =========================================================
@@ -123,11 +132,12 @@
    ========================================================= */
 
 .content pre {
-  margin: 24px 0 28px;
+  max-width: 100%;
+  margin: 26px 0 30px;
   padding: 22px 24px;
   overflow-x: auto;
   border: 1px solid var(--blog-border);
-  border-radius: 10px;
+  border-radius: 11px;
   background: var(--blog-code-bg, #151b18);
   color: #e3eee7;
   font-family: var(--font-mono, "Consolas", monospace);
@@ -145,7 +155,7 @@
 }
 
 .content :not(pre) > code {
-  padding: 3px 6px;
+  padding: 3px 7px;
   border: 1px solid var(--blog-border);
   border-radius: 5px;
   background: var(--blog-visual, var(--blog-surface));
@@ -159,10 +169,12 @@
    ========================================================= */
 
 .content blockquote {
-  margin: 25px 0;
-  padding: 7px 0 7px 20px;
+  margin: 28px 0;
+  padding: 9px 0 9px 21px;
   border-left: 3px solid var(--blog-accent);
   color: var(--blog-muted);
+  font-size: inherit;
+  line-height: inherit;
 }
 
 .content blockquote p:last-child {
@@ -176,11 +188,11 @@
 .content table {
   display: block;
   width: 100%;
-  margin: 25px 0 30px;
+  margin: 26px 0 30px;
   overflow-x: auto;
-  border-collapse: collapse;
   border: 1px solid var(--blog-border);
-  border-radius: 8px;
+  border-radius: 9px;
+  border-collapse: collapse;
   color: var(--blog-muted);
   font-size: 13px;
 }
@@ -192,7 +204,7 @@
 .content th,
 .content td {
   min-width: 110px;
-  padding: 12px 15px;
+  padding: 13px 15px;
   border-bottom: 1px solid var(--blog-border);
   text-align: left;
   vertical-align: top;
@@ -215,19 +227,19 @@
   display: block;
   max-width: 100%;
   height: auto;
-  margin: 28px auto;
+  margin: 30px auto;
   border: 1px solid var(--blog-border);
-  border-radius: 10px;
+  border-radius: 11px;
 }
 
 .content figure {
-  margin: 28px 0;
+  margin: 30px 0;
 }
 
 .content figcaption {
-  margin-top: 10px;
+  margin-top: 11px;
   color: var(--blog-muted);
-  font-size: 11px;
+  font-size: 12px;
   text-align: center;
 }
 
@@ -236,7 +248,7 @@
    ========================================================= */
 
 .content hr {
-  margin: 35px 0;
+  margin: 38px 0;
   border: 0;
   border-top: 1px solid var(--blog-border);
 }
@@ -257,27 +269,32 @@
 
 @media (max-width: 640px) {
   .content {
-    font-size: 14px;
+    max-width: 100%;
+    font-size: 15px;
     line-height: 1.8;
   }
 
   .content h1 {
     margin-top: 38px;
-    font-size: 27px;
+    font-size: 28px;
   }
 
   .content h2 {
-    margin-top: 34px;
-    font-size: 22px;
+    margin-top: 35px;
+    font-size: 23px;
   }
 
   .content h3 {
-    margin-top: 25px;
-    font-size: 17px;
+    margin-top: 26px;
+    font-size: 19px;
+  }
+
+  .content h4 {
+    font-size: 16px;
   }
 
   .content pre {
-    margin: 20px -4px 24px;
+    margin: 21px -4px 25px;
     padding: 17px;
     border-radius: 8px;
     font-size: 12px;
@@ -303,52 +320,124 @@
   }
 }
 
-/* ARTICLE READING — TYPOGRAPHY */
 
+/* =========================================================
+   ARTICLE TYPOGRAPHY — REFINED READING EXPERIENCE
+   Additive refinements
+   ========================================================= */
+
+/* Comfortable editorial reading width */
 .content {
-  font-family: var(--font-blog-poppins, Arial, sans-serif);
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.85;
+  max-width: 70ch;
+  font-size: 16.5px;
+  line-height: 1.8;
+  letter-spacing: 0.005em;
+}
+
+/* Responsive heading hierarchy */
+.content h1 {
+  font-size: clamp(30px, 4vw, 36px);
+  line-height: 1.25;
 }
 
 .content h2 {
-  font-family: inherit;
-  font-size: 27px;
-  font-weight: 700;
+  margin-top: 48px;
+  margin-bottom: 18px;
+  font-size: clamp(25px, 3vw, 30px);
   line-height: 1.3;
-  letter-spacing: -0.035em;
 }
 
 .content h3 {
-  font-family: inherit;
-  font-size: 21px;
-  font-weight: 650;
-  line-height: 1.4;
+  margin-top: 34px;
+  margin-bottom: 14px;
+  font-size: clamp(19px, 2.2vw, 22px);
 }
 
-.content p,
-.content li,
+/* More natural paragraph rhythm */
+.content p {
+  margin-bottom: 23px;
+  line-height: 1.8;
+}
+
+.content p + p {
+  margin-top: 0;
+}
+
+/* Better list readability */
+.content ul,
+.content ol {
+  margin-top: 8px;
+  margin-bottom: 28px;
+}
+
+.content li {
+  margin-block: 11px;
+  line-height: 1.8;
+}
+
+/* More comfortable quotations */
 .content blockquote {
-  font-family: inherit;
-  font-size: 16px;
-  line-height: 1.85;
+  margin: 34px 0;
+  padding: 16px 22px;
+  border-left-width: 4px;
+  border-radius: 0 10px 10px 0;
+  background: var(--blog-visual, var(--blog-surface));
 }
 
-.content strong {
-  font-weight: 650;
+/* Consistent code-block spacing */
+.content pre {
+  margin-block: 30px;
+  border-radius: 12px;
+  line-height: 1.8;
 }
 
+/* Improve table readability */
+.content table {
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.content th {
+  white-space: nowrap;
+}
+
+/* Consistent image spacing */
+.content img {
+  margin-block: 34px;
+}
+
+/* Better section separation */
+.content hr {
+  margin-block: 46px;
+}
+
+/* Mobile typography refinements */
 @media (max-width: 640px) {
   .content {
-    font-size: 15px;
+    font-size: 15.5px;
+    line-height: 1.8;
+  }
+
+  .content h1 {
+    font-size: 28px;
   }
 
   .content h2 {
-    font-size: 23px;
+    margin-top: 37px;
+    font-size: 24px;
   }
 
   .content h3 {
+    margin-top: 28px;
     font-size: 19px;
+  }
+
+  .content p {
+    margin-bottom: 19px;
+  }
+
+  .content blockquote {
+    padding: 13px 16px;
+    margin-block: 26px;
   }
 }

@@ -1,0 +1,298 @@
+
+/* =========================================
+   BLOG ARTICLE FILTER
+   ========================================= */
+
+   .filterContainer {
+    width: 100%;
+    min-width: 0;
+  }
+  
+  .filterBar {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 4px 0 15px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--blog-border, #dfe7df) transparent;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .filterChip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--blog-border, #e2e8e2);
+    border-radius: 6px;
+    background: var(--blog-surface, #ffffff);
+    color: var(--blog-muted, #687469);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 550;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      color 160ms ease,
+      background 160ms ease,
+      border-color 160ms ease;
+  }
+  
+  .filterChip:hover {
+    border-color: var(--blog-accent, #16803d);
+    color: var(--blog-accent, #16803d);
+  }
+  
+  .filterChipActive {
+    border-color: var(--blog-accent, #16803d);
+    background: var(--blog-accent, #16803d);
+    color: #ffffff;
+  }
+  
+  .filterChipActive:hover {
+    background: var(--blog-accent, #16803d);
+    color: #ffffff;
+  }
+  
+  .categoryCount {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 4px;
+    background: rgba(120, 130, 120, 0.1);
+    color: inherit;
+    font-size: 10px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  
+  .filterChipActive .categoryCount {
+    background: rgba(255, 255, 255, 0.17);
+    color: #ffffff;
+  }
+  
+  /* =========================================
+     RESULTS HEADER
+     ========================================= */
+  
+  .resultsHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 34px;
+    margin-bottom: 12px;
+    color: var(--blog-muted, #7b867c);
+    font-size: 11px;
+    font-weight: 550;
+  }
+  
+  .clearFilter {
+    padding: 5px 0;
+    border: 0;
+    background: transparent;
+    color: var(--blog-accent, #16803d);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  
+  .clearFilter:hover {
+    text-decoration: underline;
+  }
+  
+  .clearFilter:focus-visible,
+  .filterChip:focus-visible,
+  .emptyState button:focus-visible {
+    outline: 2px solid var(--blog-accent, #16803d);
+    outline-offset: 3px;
+  }
+  
+  /* =========================================
+     ARTICLE GRID
+     ========================================= */
+  
+  .articleGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 20px;
+    width: 100%;
+    min-width: 0;
+    animation: resultsIn 180ms ease both;
+  }
+  
+  /* =========================================
+     EMPTY STATE
+     ========================================= */
+  
+  .emptyState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 250px;
+    padding: 35px 20px;
+    border: 1px solid var(--blog-border, #e2e8e2);
+    border-radius: 8px;
+    background: var(--blog-surface, #ffffff);
+    text-align: center;
+  }
+  
+  .emptyMark {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 13px;
+    border: 1px solid var(--blog-border, #e2e8e2);
+    border-radius: 50%;
+    color: var(--blog-accent, #16803d);
+    font-size: 18px;
+  }
+  
+  .emptyState h3 {
+    margin: 0;
+    color: var(--blog-text, #172019);
+    font-size: 16px;
+    font-weight: 650;
+  }
+  
+  .emptyState p {
+    max-width: 340px;
+    margin: 8px 0 17px;
+    color: var(--blog-muted, #7b867c);
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  
+  .emptyState button {
+    min-height: 34px;
+    padding: 0 13px;
+    border: 1px solid var(--blog-accent, #16803d);
+    border-radius: 5px;
+    background: transparent;
+    color: var(--blog-accent, #16803d);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 650;
+    cursor: pointer;
+    transition:
+      background 150ms ease,
+      color 150ms ease;
+  }
+  
+  .emptyState button:hover {
+    background: var(--blog-accent, #16803d);
+    color: #ffffff;
+  }
+  
+  /* =========================================
+     DARK THEME
+     ========================================= */
+  
+  :global([data-theme="dark"]) .filterChip,
+  :global(.dark) .filterChip {
+    background: var(--blog-surface, #151c17);
+    border-color: var(--blog-border, #303c32);
+    color: var(--blog-muted, #a0ada2);
+  }
+  
+  :global([data-theme="dark"]) .filterChip:hover,
+  :global(.dark) .filterChip:hover {
+    border-color: #4ade80;
+    color: #4ade80;
+  }
+  
+  :global([data-theme="dark"]) .filterChipActive,
+  :global(.dark) .filterChipActive {
+    border-color: #22c55e;
+    background: #16803d;
+    color: #ffffff;
+  }
+  
+  :global([data-theme="dark"]) .filterChipActive:hover,
+  :global(.dark) .filterChipActive:hover {
+    background: #16803d;
+    color: #ffffff;
+  }
+  
+  :global([data-theme="dark"]) .emptyState,
+  :global(.dark) .emptyState {
+    background: var(--blog-surface, #151c17);
+    border-color: var(--blog-border, #303c32);
+  }
+  
+  :global([data-theme="dark"]) .emptyState h3,
+  :global(.dark) .emptyState h3 {
+    color: #e5ece6;
+  }
+  
+  /* =========================================
+     RESPONSIVE
+     ========================================= */
+  
+  @media (max-width: 1050px) {
+    .articleGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 16px;
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .filterBar {
+      gap: 7px;
+      padding-bottom: 12px;
+    }
+  
+    .filterChip {
+      min-height: 32px;
+      padding: 0 10px;
+      font-size: 11px;
+    }
+  
+    .resultsHeader {
+      margin-bottom: 9px;
+    }
+  
+    .articleGrid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 17px;
+    }
+  
+    .emptyState {
+      min-height: 220px;
+    }
+  }
+  
+  @keyframes resultsIn {
+    from {
+      opacity: 0.65;
+      transform: translateY(4px);
+    }
+  
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .articleGrid {
+      animation: none;
+    }
+  
+    .filterChip,
+    .emptyState button {
+      transition: none;
+    }
+  }
+  

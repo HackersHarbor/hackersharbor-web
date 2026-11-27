@@ -190,7 +190,6 @@ export class ColumnStructureDetector implements DataQualityDetector {
             rowIndex,
             column,
             before: rows[rowIndex]?.[column],
-            value: rows[rowIndex]?.[column],
             displayValue: "(empty)",
           })),
           evidence: [
@@ -235,8 +234,6 @@ export class ColumnStructureDetector implements DataQualityDetector {
               rowIndex: firstUsableIndex,
               column,
               before: displayValue(firstUsableValue),
-              value: displayValue(firstUsableValue),
-              displayValue: displayValue(firstUsableValue),
             },
           ],
           evidence: [

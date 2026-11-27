@@ -1,0 +1,813 @@
+﻿/* HackersHarbor Machine Learning Workbench — screenshot-matched visual system */
+
+.dashboard {
+
+  --bg:#1e1e1e; --panel:#252526; --panel2:#292929; --line:rgba(111,153,128,.25);
+
+  --muted:#a0a0a0; --text:#dedede; --purple:#2fbd83; --purple2:#267b58;
+
+  --cyan:#72c99e; --pink:#91bda4; --blue:#79aa91; --green:#2fbd83;
+
+  min-height:100%; width:100%; overflow:hidden; color:var(--text); background:
+
+    var(--bg);
+
+  font-family:inherit; font-size:12px;
+
+}
+
+.dashboard *{box-sizing:border-box}
+
+.dashboard button,.dashboard input{font:inherit}
+
+.dashboard button{color:inherit}
+
+.dashboard button:focus-visible,.dashboard input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+
+/* Global Dock Studio header */
+
+.appTopbar{height:53px;display:flex;align-items:center;gap:22px;padding:0 17px;border-bottom:1px solid rgba(120,120,120,.22);background:rgba(9,10,24,.97)}
+
+.logoArea{width:207px;flex:0 0 207px;display:flex;align-items:center;gap:11px}
+
+.logoMark{width:34px;height:34px;display:grid;place-items:center;color:#e3c4ff;background:linear-gradient(145deg,#2fbd83,#6423c9);border-radius:7px}
+
+.logoArea b{display:block;font-size:17px;letter-spacing:-.04em}.logoArea small{display:block;margin-top:1px;color:#aaa7c1;font-size:9px}
+
+.topCrumb{display:flex;align-items:center;gap:9px;min-width:180px;color:#d4d1e7;font-size:10px;white-space:nowrap}.topCrumb svg{color:#77758f}.topCrumb b{font-weight:600;color:#f0edff}
+
+.topSearch{height:35px;display:flex;align-items:center;gap:9px;min-width:170px;max-width:440px;flex:1;margin-left:auto;padding:0 10px;border:1px solid rgba(125,125,125,.28);border-radius:9px;background:#252526;color:#aaa7c3}
+
+.topSearch input{width:100%;min-width:0;border:0;outline:0;color:#eeeaff;background:transparent;font-size:10px}.topSearch input::placeholder{color:#aaa7bd}
+
+.topSearch kbd{white-space:nowrap;padding:3px 6px;border:1px solid rgba(125,125,125,.32);border-radius:5px;color:#c7c1de;font-size:9px}
+
+.topIcon{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(125,125,125,.22);border-radius:50%;background:#2b2b2b;color:#c8c3df;cursor:pointer}
+
+.topIcon:hover{border-color:#39b77f;color:#fff}.avatar{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#2fbd83,#5c20cf);color:#fff;font-size:10px;font-weight:800}
+
+/* Dock shell / sidebar */
+
+.shell{display:grid;grid-template-columns:218px minmax(0,1fr);min-height:calc(100vh - 53px)}
+
+.dockSidebar{display:flex;min-width:0;flex-direction:column;justify-content:space-between;padding:12px 8px 15px;border-right:1px solid rgba(125,125,125,.24);background:linear-gradient(180deg,#202020,#1e1e1e)}
+
+.dockNav{display:flex;flex-direction:column;gap:3px}
+
+.dockNavItem{height:34px;display:flex;align-items:center;gap:11px;padding:0 10px;border:1px solid transparent;border-radius:8px;background:transparent;color:#d1cfe2;text-align:left;font-size:11px;cursor:pointer}
+
+.dockNavItem svg{flex:0 0 auto;color:#aaa8c6}.dockNavItem:hover{background:rgba(255,255,255,.045);color:#fff}
+
+.dockStudioActive{margin-bottom:6px;border-color:rgba(47,189,131,.35);background:linear-gradient(100deg,rgba(47,189,131,.15),rgba(47,189,131,.07));color:#fff;font-weight:650}
+
+.dockStudioActive svg{color:#56c995}
+
+.dockNavActive{border-color:#2fbd83;background:linear-gradient(90deg,rgba(47,189,131,.22),rgba(47,189,131,.12));box-shadow:inset 0 0 16px rgba(47,189,131,.08);color:#fff;font-weight:700}
+
+.dockNavActive svg{color:#61d39e}
+
+.navDivider{height:28px;display:flex;align-items:flex-end;padding:0 11px 7px;margin-top:5px;border-top:1px solid rgba(125,125,125,.15);color:#8d8ba8;font-size:8px;letter-spacing:.08em}
+
+.navigatorCard{position:relative;margin:15px 7px 0;padding:13px 12px;border:1px solid #25885e;border-radius:12px;background:linear-gradient(140deg,rgba(47,189,131,.16),rgba(40,48,43,.8));box-shadow:inset 0 1px rgba(255,255,255,.06)}
+
+.navigatorCard>div{display:flex;align-items:center;gap:8px;color:#e2c5ff}.navigatorCard b{font-size:12px}.navigatorCard p{max-width:150px;margin:8px 0 0;color:#c2b8d8;font-size:10px;line-height:1.55}
+
+.navigatorCard button{position:absolute;right:9px;bottom:10px;width:26px;height:26px;display:grid;place-items:center;border:0;border-radius:50%;background:#25885e;color:white;cursor:pointer}
+
+/* Main page header and selectors */
+
+.main{display:flex;min-width:0;flex-direction:column;padding:0 16px 12px}
+
+.pageHead{display:flex;min-width:0;align-items:center;justify-content:space-between;gap:16px;padding:10px 0 12px}
+
+.titleBlock{display:flex;min-width:230px;align-items:center;gap:13px}
+
+.titleIcon{width:55px;height:55px;flex:0 0 auto;display:grid;place-items:center;border:1px solid rgba(165,70,255,.55);border-radius:12px;color:#61d39e;background:linear-gradient(145deg,rgba(117,45,215,.34),rgba(43,22,81,.42));box-shadow:0 0 22px rgba(151,58,255,.12)}
+
+.titleBlock h1{margin:0;color:#f8f5ff;font-size:clamp(19px,2vw,27px);font-weight:750;letter-spacing:-.045em;white-space:nowrap}.titleBlock h1 em{color:#49c48d;font-style:normal}
+
+.titleBlock p{margin:4px 0 0;color:#c0bdd2;font-size:10px;line-height:1.4}
+
+.headControls{display:flex;min-width:0;align-items:center;justify-content:flex-end;gap:10px}
+
+.selectWrap{position:relative;min-width:0}
+
+.selectButton{height:47px;width:clamp(180px,19vw,305px);display:flex;align-items:center;gap:10px;padding:0 11px;border:1px solid rgba(125,125,125,.28);border-radius:10px;background:linear-gradient(120deg,#2a2a2a,#252526);text-align:left;cursor:pointer}
+
+.selectButton>svg:first-child{flex:0 0 auto;color:#57c995}.selectButton>svg:last-child{flex:0 0 auto;color:#b7b2cc}
+
+.selectButton span{display:grid;min-width:0;flex:1;gap:2px}.selectButton small{color:#aaa6c0;font-size:8px}.selectButton b{overflow:hidden;color:#f0edfa;font-size:10px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+
+.dropdown{position:absolute;z-index:20;top:calc(100% + 5px);left:0;right:0;max-height:240px;overflow:auto;padding:5px;border:1px solid #6740a0;border-radius:9px;background:#292929;box-shadow:0 12px 28px #0009}
+
+.dropdown button{width:100%;padding:9px;border:0;border-radius:6px;background:transparent;color:#e7e1f4;text-align:left;font-size:10px;cursor:pointer}.dropdown button:hover{background:#39205d}
+
+.newExperiment{height:45px;display:flex;align-items:center;justify-content:center;gap:9px;padding:0 17px;border:1px solid #35b982;border-radius:10px;background:linear-gradient(110deg,#8d35ee,#6422d7);box-shadow:0 5px 20px rgba(115,41,221,.22);color:white;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer}
+
+.newExperiment:hover{filter:brightness(1.12)}
+
+.tabs{display:flex;align-self:flex-start;gap:0;max-width:100%;overflow-x:auto;margin:0 0 14px;border:1px solid rgba(125,125,125,.22);border-radius:12px;background:#252526}
+
+.tabs button{min-width:100px;height:35px;padding:0 15px;border:0;border-right:1px solid rgba(125,125,125,.12);border-radius:0;background:transparent;color:#d0cde0;font-size:10px;white-space:nowrap;cursor:pointer}
+
+.tabs button:first-child{border-radius:11px 0 0 11px}.tabs button:last-child{border-right:0;border-radius:0 11px 11px 0}
+
+.tabs button:hover{background:rgba(255,255,255,.04);color:#fff}
+
+.tabs .tabActive{border:1px solid #2fbd83;border-radius:11px;background:linear-gradient(110deg,#25885e,#1e6d4b);box-shadow:0 3px 15px rgba(47,189,131,.16);color:#fff;font-weight:700}
+
+.errorNotice{display:flex;align-items:center;gap:8px;margin-bottom:10px;padding:9px 12px;border:1px solid rgba(196,154,83,.35);border-radius:8px;background:rgba(120,90,40,.14);color:#f4c17d;font-size:10px}
+
+/* KPI strip */
+
+.metricGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:14px}
+
+.metricCard{position:relative;display:flex;min-width:0;height:89px;flex-direction:column;overflow:hidden;padding:10px 13px;border:1px solid rgba(125,125,125,.34);border-radius:13px;background:linear-gradient(145deg,rgba(28,25,57,.98),rgba(14,17,38,.99));box-shadow:inset 0 1px rgba(255,255,255,.04)}
+
+.metricHeading{display:flex;align-items:center;gap:9px;color:#e8e3f5;font-size:10px}.metricHeading svg{color:#d05cff}
+
+.metricValue{position:relative;z-index:1;margin:3px 0 0;color:#fff;font-size:23px;font-weight:760;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+
+.metricFoot{position:relative;z-index:1;color:#9c9ab8;font-size:8px}
+
+.sparkline{position:absolute;right:7px;bottom:7px;width:76px;height:31px;opacity:.9}
+
+.tone_cyan{border-color:rgba(47,189,131,.34)}.tone_cyan .metricHeading svg{color:var(--cyan)}
+
+.tone_pink{border-color:rgba(115,169,139,.34)}.tone_pink .metricHeading svg{color:var(--pink)}
+
+.tone_blue{border-color:rgba(104,157,139,.34)}.tone_blue .metricHeading svg{color:var(--blue)}
+
+.tone_green{border-color:rgba(47,189,131,.34)}.tone_green .metricHeading svg{color:var(--green)}
+
+.tone_amber{border-color:rgba(255,170,60,.35)}.tone_amber .metricHeading svg{color:#ffae42}
+
+/* Cards and dashboard chart grid */
+
+.analyticsRow{display:grid;grid-template-columns:1.55fr 1.1fr .95fr 1.2fr;gap:12px;margin-bottom:12px}
+
+.lowerRow{display:grid;grid-template-columns:1fr 1.28fr 1.02fr;gap:12px;margin-bottom:12px}
+
+.bottomRow{display:grid;grid-template-columns:1.22fr 1fr;gap:12px;margin-bottom:9px}
+
+.panel{position:relative;min-width:0;overflow:hidden;padding:10px 11px;border:1px solid rgba(125,125,125,.34);border-radius:13px;background:linear-gradient(145deg,rgba(20,21,46,.99),rgba(12,14,31,.99));box-shadow:inset 0 1px rgba(255,255,255,.035),0 5px 16px rgba(0,0,0,.12)}
+
+.panelHeader{display:flex;min-width:0;align-items:center;gap:9px;margin-bottom:9px}
+
+.panelHeadingIcon{flex:0 0 auto;color:#d076ff}.panelHeader h3{overflow:hidden;margin:0;color:#f0ecfb;font-size:11px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+
+.panelSpacer{flex:1}.moreButton{width:23px;height:22px;border:0;background:transparent;color:#c5bfd9;font-size:17px;letter-spacing:1px;cursor:pointer}
+
+.trendPanel{min-height:205px}.rocPanel,.confusionPanel,.featurePanel{min-height:205px}.datasetPanel,.predictionPanel,.insightsPanel{min-height:173px}.historyPanel,.comparePanel{min-height:207px}
+
+.smallAction{display:flex;align-items:center;gap:4px;padding:4px 9px;border:1px solid rgba(125,125,125,.3);border-radius:8px;background:#303030;color:#e4ddf5;font-size:9px;white-space:nowrap;cursor:pointer}
+
+.smallAction:hover{border-color:#b65aff}
+
+.trendChart{width:100%;padding:1px 2px 0}.trendChart svg{display:block;width:100%;height:144px;overflow:visible}
+
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:11px;margin:0 0 1px;color:#d1cbe2;font-size:8px}
+
+.legend span,.compareLegend span{display:flex;align-items:center;gap:5px}.legend i,.compareLegend i{width:7px;height:7px;border-radius:50%}
+
+.gridLine{stroke:rgba(125,125,125,.14);stroke-width:1}.axisText{fill:#b9b4cf;font-size:9px}.chartAxis{stroke:#aaa0c5;stroke-width:1}.diagonal{stroke:#b6a6d6;stroke-dasharray:4 4;opacity:.7}
+
+.rocChart{position:relative;height:155px}.rocChart svg{width:100%;height:150px}.rocChart>span{position:absolute;right:6px;bottom:8px;padding:6px 9px;border:1px solid #2fbd83;border-radius:7px;background:#303030;color:#fff;font-size:10px}
+
+.matrixWrap{overflow:auto;padding-top:6px}.matrix{display:grid;min-width:180px;gap:4px}.matrixRow{display:contents}.matrixAxis{display:flex;align-items:center;justify-content:center;color:#d3cde3;font-size:8px;text-align:center;white-space:nowrap}
+
+.matrixCell{display:grid;min-height:55px;place-items:center;border:1px solid rgba(47,189,131,.35);border-radius:5px;color:#fff;font-size:13px;font-weight:750;font-variant-numeric:tabular-nums}
+
+.featureFallback{display:grid;gap:9px;padding:5px 2px}.featureFallback>div{display:grid;grid-template-columns:minmax(76px,1.1fr) 1.7fr 26px;align-items:center;gap:8px}.featureFallback span{overflow:hidden;color:#ded9ee;font-size:8px;text-align:right;text-overflow:ellipsis;white-space:nowrap}.featureFallback i{height:13px;overflow:hidden;border-radius:2px;background:#353535}.featureFallback i b{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#39b77f,#4ebcf7)}.featureFallback small{color:#eee9fb;font-size:8px}.featureFallback p{margin:1px 0 0;color:#8886a5;font-size:8px}
+
+.datasetStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:1px 4px 9px;border-bottom:1px solid rgba(125,125,125,.17)}
+
+.datasetStats div{display:grid;gap:4px}.datasetStats small{color:#b8b2cc;font-size:8px}.datasetStats b{color:#fff;font-size:15px;font-weight:700}
+
+.datasetFeatureStrip{height:49px;display:flex;align-items:flex-end;gap:3px;padding:5px 4px 0;border-bottom:1px solid rgba(125,125,125,.18)}
+
+.datasetFeatureStrip span{flex:1;min-width:3px;border:1px solid rgba(209,157,255,.4);border-bottom:0;border-radius:2px 2px 0 0;background:linear-gradient(180deg,#4cc58f,#267e59)}
+
+.datasetAxis{padding-top:3px;color:#b8b2cb;font-size:8px;text-align:center}
+
+.distributionGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;height:124px}
+
+.donutBlock{min-width:0;padding:0 3px}.donutTitle{margin:0 0 7px;color:#d6d0e8;font-size:8px;text-align:center}
+
+.donutLine{display:flex;align-items:center;justify-content:center;gap:8px}
+
+.donut{width:88px;height:88px;flex:0 0 auto;display:grid;place-items:center;border-radius:50%}
+
+.donut>div{width:63px;height:63px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;background:#292929}
+
+.donut strong{color:#fff;font-size:13px}.donut small{max-width:58px;overflow:hidden;color:#b9b2ce;font-size:7px;text-overflow:ellipsis;white-space:nowrap}
+
+.donutLegend{display:grid;gap:7px;min-width:0}.donutLegend span{display:grid;grid-template-columns:7px minmax(0,1fr) auto;align-items:center;gap:4px;color:#c6c0d8;font-size:7px}.donutLegend b{color:#f0ebfb;font-size:8px}
+
+.purpleDot,.cyanDot{width:7px;height:7px;display:inline-block;border-radius:2px;background:#a24df2}.cyanDot{background:#39bd91}
+
+.insightsPanel{padding-inline:13px}.aiBadge{padding:4px 8px;border:1px solid #2fbd83;border-radius:99px;background:rgba(47,189,131,.12);color:#e0b7ff;font-size:8px;white-space:nowrap}
+
+.insightList{display:grid;gap:9px;margin:7px 0 0;padding:0;list-style:none}.insightList li{display:flex;align-items:flex-start;gap:8px;color:#e2ddec;font-size:9px;line-height:1.45}.insightList svg{flex:0 0 auto;margin-top:0;padding:2px;border-radius:50%;background:#8138e6;color:#fff}
+
+.tableScroll{width:100%;overflow-x:auto}.historyTable{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}.historyTable th{padding:7px 6px;border-bottom:1px solid rgba(125,125,125,.22);color:#c4bdd7;font-size:8px;font-weight:500}.historyTable td{padding:7px 6px;border-bottom:1px solid rgba(125,125,125,.12);color:#f0ecfa;font-size:9px}.historyTable tbody tr{cursor:pointer}.historyTable tbody tr:hover{background:rgba(47,189,131,.10)}.historyTable .selectedRow{outline:1px solid #2fbd83;outline-offset:-1px;background:linear-gradient(90deg,rgba(135,51,224,.32),rgba(71,37,127,.22))}
+
+.successStatus{display:inline-block;padding:3px 8px;border-radius:99px;background:rgba(47,189,131,.18);color:#4ce2ad;font-size:8px}
+
+.compareChart{height:153px}.compareLegend{display:flex;justify-content:center;gap:17px;color:#d2cce1;font-size:8px}.compareLegend span{gap:5px}.compareLegend i{width:9px;height:9px;border-radius:2px}
+
+.compareBars{height:122px;display:flex;align-items:flex-end;justify-content:space-around;gap:12px;padding:7px 8px 0;border-bottom:1px solid rgba(125,125,125,.28);background:repeating-linear-gradient(to bottom,transparent 0,transparent 24px,rgba(125,125,125,.10) 25px)}
+
+.compareGroup{height:100%;display:flex;min-width:0;flex:1;align-items:flex-end;justify-content:center;gap:3px;position:relative;padding-bottom:19px}
+
+.compareGroup>span{width:clamp(8px,1.5vw,27px);max-width:29px;min-height:2px;border-radius:3px 3px 0 0}.purpleBar{background:linear-gradient(180deg,#65d9a5,#237c56)}.cyanBar{background:linear-gradient(180deg,#50cfa0,#287c67)}.pinkBar{background:linear-gradient(180deg,#8bd4ae,#398f68)}
+
+.compareGroup small{position:absolute;bottom:0;left:0;right:0;overflow:hidden;color:#e1dced;font-size:8px;text-align:center;text-overflow:ellipsis;white-space:nowrap}
+
+.empty{min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;text-align:center;color:#9894b2}.empty>span{width:30px;height:30px;display:grid;place-items:center;border:1px solid rgba(159,125,234,.25);border-radius:9px;color:#c47cff;background:rgba(47,189,131,.08)}.empty strong{color:#e8e2f4;font-size:10px}.empty p{max-width:290px;margin:0;color:#9691ac;font-size:8px;line-height:1.5}
+
+.tabContentGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.detailGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.detailGrid div{display:grid;gap:5px;padding:10px;border:1px solid rgba(125,125,125,.18);border-radius:8px;background:rgba(255,255,255,.02)}.detailGrid small,.evaluationGrid small{color:#9d98b6;font-size:9px}.detailGrid b{color:#f1ebfb;font-size:11px}.featureChips{display:flex;flex-wrap:wrap;gap:8px}.featureChips span{padding:7px 10px;border:1px solid rgba(47,189,131,.28);border-radius:7px;background:rgba(47,189,131,.10);color:#e5d3ff;font-size:10px}
+
+.evaluationGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.evaluationGrid div{display:grid;gap:7px;padding:12px;border:1px solid rgba(125,125,125,.2);border-radius:9px;background:rgba(255,255,255,.025)}.evaluationGrid strong{color:#fff;font-size:21px}.rocAucSummary{display:flex;align-items:center;gap:14px;margin:12px;padding:12px;border:1px solid rgba(47,189,131,.25);border-radius:9px}.rocAucSummary small{color:#aaa4c2}.rocAucSummary strong{color:#fff;font-size:22px}
+
+.historyList{display:grid}.historyList button{display:flex;align-items:center;gap:11px;padding:12px 4px;border:0;border-bottom:1px solid rgba(155,140,220,.12);background:transparent;text-align:left;cursor:pointer}.historyList button>span:nth-child(2){display:grid;flex:1;gap:4px}.historyList b{color:#f1ebfa;font-size:10px}.historyList small,.historyList time{color:#a09ab7;font-size:8px}.historyIcon{width:29px;height:29px;display:grid;place-items:center;border:1px solid rgba(47,189,131,.25);border-radius:8px;color:#d09aff;background:rgba(47,189,131,.10)}
+
+.footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding:10px 1px 1px;color:#77748f;font-size:7px;letter-spacing:.1em}.footer span:last-child{display:flex;align-items:center;gap:5px;letter-spacing:0}
+
+/* Responsive */
+
+@media(max-width:1450px){.analyticsRow{grid-template-columns:1.35fr 1fr 1fr}.featurePanel{grid-column:span 3;min-height:130px}.featureFallback{grid-template-columns:repeat(3,minmax(0,1fr))}.lowerRow{grid-template-columns:1fr 1.2fr}.insightsPanel{grid-column:span 2}.metricGrid{gap:8px}.metricCard{padding-inline:10px}}
+
+@media(max-width:1100px){.shell{grid-template-columns:185px minmax(0,1fr)}.logoArea{width:185px;flex-basis:185px}.headControls{flex-wrap:wrap}.selectButton{width:205px}.analyticsRow{grid-template-columns:repeat(2,minmax(0,1fr))}.featurePanel{grid-column:auto}.lowerRow{grid-template-columns:repeat(2,minmax(0,1fr))}.insightsPanel{grid-column:span 2}.bottomRow{grid-template-columns:1fr}.metricGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+@media(max-width:760px){.appTopbar{gap:9px;padding-inline:10px}.logoArea{width:auto;flex:0 0 auto}.topCrumb{display:none}.topSearch{max-width:none}.shell{grid-template-columns:1fr}.dockSidebar{padding:7px;border-right:0;border-bottom:1px solid rgba(125,125,125,.24)}.dockNav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.dockNavItem{justify-content:center;height:32px;padding:0 4px;font-size:0}.dockNavItem svg{width:16px}.navDivider,.navigatorCard{display:none}.main{padding-inline:11px}.pageHead{align-items:flex-start;flex-direction:column}.headControls{width:100%;justify-content:flex-start}.selectWrap{flex:1;min-width:0}.selectButton{width:100%}.newExperiment{padding-inline:12px}.tabs{width:100%}.tabs button{min-width:95px}.metricGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.lowerRow{grid-template-columns:1fr}.insightsPanel{grid-column:auto}.analyticsRow{grid-template-columns:repeat(2,minmax(0,1fr))}.featurePanel{grid-column:span 2}}
+
+@media(max-width:520px){.logoArea b{font-size:13px}.logoArea small{font-size:7px}.logoMark{width:29px;height:29px}.topIcon{display:none}.avatar{width:29px;height:29px}.titleBlock h1{font-size:18px;white-space:normal}.titleIcon{width:43px;height:43px}.headControls{flex-wrap:wrap}.selectWrap{flex-basis:100%}.newExperiment{width:100%}.metricGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.analyticsRow{grid-template-columns:1fr}.featurePanel{grid-column:auto}.distributionGrid{height:auto;padding-bottom:6px}.tabContentGrid{grid-template-columns:1fr}.evaluationGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer{align-items:flex-start;flex-direction:column}.historyTable{min-width:650px}}
+
+/* Dock Studio palette alignment — charcoal surfaces, neutral borders, green active state */
+
+.dashboard {
+
+  --bg: #1e1e1e;
+
+  --panel: #252526;
+
+  --panel2: #2d2d30;
+
+  --line: rgba(125,125,125,.28);
+
+  --muted: #a6a6a6;
+
+  --text: #dedede;
+
+  --purple: #2fbd83;
+
+  --purple2: #217b55;
+
+  --cyan: #39bd91;
+
+  --pink: #78b995;
+
+  --blue: #73a7a0;
+
+  --green: #2fbd83;
+
+  background: #1e1e1e;
+
+  color: #dedede;
+
+}
+
+.appTopbar { background: #1e1e1e; border-bottom-color: #383838; }
+
+.dockSidebar { background: #202020; border-right-color: #383838; }
+
+.main { background: #1e1e1e; }
+
+.panel, .metricCard {
+
+  background: #252526;
+
+  border-color: #414141;
+
+  box-shadow: none;
+
+}
+
+.panelHeader h3, .metricHeading, .historyTable td { color: #dedede; }
+
+.titleIcon {
+
+  color: #54c995;
+
+  border-color: rgba(47,189,131,.55);
+
+  background: #263b31;
+
+  box-shadow: none;
+
+}
+
+.titleBlock h1 em { color: #48bd86; }
+
+.dockStudioActive, .dockNavActive {
+
+  border-color: #2fbd83;
+
+  background: rgba(47,189,131,.13);
+
+  box-shadow: none;
+
+}
+
+.dockStudioActive svg, .dockNavActive svg { color: #48c58e; }
+
+.navigatorCard {
+
+  border-color: #3b7658;
+
+  background: #26352d;
+
+  box-shadow: none;
+
+}
+
+.navigatorCard > div { color: #83d7ab; }
+
+.navigatorCard button, .tabs .tabActive, .newExperiment {
+
+  border-color: #329a6c;
+
+  background: #245f46;
+
+  box-shadow: none;
+
+}
+
+.tabs { background: #252526; border-color: #414141; }
+
+.tabs .tabActive { background: #286b4c; }
+
+.selectButton, .topSearch, .topIcon, .dropdown {
+
+  background: #292929;
+
+  border-color: #454545;
+
+}
+
+.dropdown button:hover { background: #304238; }
+
+.smallAction, .aiBadge {
+
+  background: #292929;
+
+  border-color: #47765e;
+
+  color: #c8e8d5;
+
+}
+
+.metricCard { background: #252526; }
+
+.metricValue { color: #f0f0f0; }
+
+.sparkline { opacity: .75; }
+
+.historyTable .selectedRow {
+
+  outline-color: #2fbd83;
+
+  background: rgba(47,189,131,.11);
+
+}
+
+.successStatus { background: rgba(47,189,131,.16); color: #70d5a3; }
+
+.datasetFeatureStrip span { background: linear-gradient(180deg,#57c992,#267c55); border-color: #4aa879; }
+
+.featureFallback i b { background: linear-gradient(90deg,#3dbb83,#4d9d87); }
+
+.donut { background-color: #3b9e78; }
+
+.donut > div { background: #252526; }
+
+.purpleDot { background: #39b77f; }
+
+.cyanDot { background: #72bfa1; }
+
+.compareLegend .purpleDot { background: #39b77f; }
+
+.purpleBar { background: linear-gradient(180deg,#68d6a0,#27885e); }
+
+.cyanBar { background: linear-gradient(180deg,#79c9ae,#398b70); }
+
+.pinkBar { background: linear-gradient(180deg,#b0c98c,#6c9d73); }
+
+.featureChips span { background: rgba(47,189,131,.09); border-color: rgba(47,189,131,.3); color: #c9ead8; }
+
+.errorNotice { background: rgba(120,90,40,.14); }
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .dockNavItem, .tabs button, .newExperiment, .topIcon, .smallAction {
+
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+
+  }
+
+}
+
+/* --------------------------------------------------------------------------*
+
+*&#xA0;  HackersHarbor Dock Studio theme — final palette layer*
+
+*&#xA0;  Keeps the existing dashboard layout, sizing, responsive behavior and states.*
+
+*&#xA0;  -------------------------------------------------------------------------- */
+
+.dashboard {
+
+  --bg: #1e1e1e;
+
+  --panel: #252526;
+
+  --panel2: #292929;
+
+  --line: #383838;
+
+  --muted: #a0a0a0;
+
+  --text: #dedede;
+
+  --purple: #2fbd83;
+
+  --purple2: #267b58;
+
+  --cyan: #72c99e;
+
+  --pink: #91bda4;
+
+  --blue: #79aa91;
+
+  --green: #2fbd83;
+
+  color: var(--text);
+
+  background: #1e1e1e;
+
+}
+
+.dashboard :is(.appTopbar, .dockSidebar, .main) { background: #1e1e1e; }
+
+.appTopbar { background: #1e1e1e; border-bottom-color: #383838; }
+
+.logoMark, .avatar { background: #286b4c; color: #e5f5ec; }
+
+.logoArea small, .topCrumb, .topCrumb b { color: #bdbdbd; }
+
+.topCrumb svg, .topSearch, .topSearch input, .topSearch kbd { color: #a8a8a8; }
+
+.topSearch, .topIcon, .selectButton, .dropdown { background: #292929; border-color: #414141; }
+
+.topSearch input::placeholder, .topSearch kbd { color: #929292; }
+
+.topIcon { color: #c4c4c4; }
+
+.topIcon:hover { border-color: #2fbd83; color: #fff; }
+
+.dockSidebar { background: #1e1e1e; border-right-color: #383838; }
+
+.dockNavItem { color: #c8c8c8; }
+
+.dockNavItem svg { color: #999; }
+
+.dockNavItem:hover { background: #292929; color: #f2f2f2; }
+
+.dockStudioActive, .dockNavActive {
+
+  border-color: rgba(47,189,131,.42);
+
+  background: rgba(47,189,131,.12);
+
+  box-shadow: none;
+
+  color: #e7f6ed;
+
+}
+
+.dockStudioActive svg, .dockNavActive svg, .navigatorCard > div { color: #65c997; }
+
+.navDivider { border-top-color: #383838; color: #858585; }
+
+.navigatorCard { border-color: #3b7658; background: #26352d; box-shadow: none; }
+
+.navigatorCard p { color: #b7c9bd; }
+
+.navigatorCard button, .tabs .tabActive, .newExperiment {
+
+  border-color: #329a6c;
+
+  background: #245f46;
+
+  box-shadow: none;
+
+  color: #f1fff7;
+
+}
+
+.newExperiment:hover { background: #2b7654; filter: none; }
+
+.titleIcon { border-color: rgba(47,189,131,.42); color: #63c995; background: #26352d; box-shadow: none; }
+
+.titleBlock h1, .titleBlock h1 em { color: #dedede; }
+
+.titleBlock h1 em { color: #65c997; }
+
+.titleBlock p, .selectButton small { color: #a0a0a0; }
+
+.selectButton { background: #292929; border-color: #414141; }
+
+.selectButton > svg:first-child { color: #65c997; }
+
+.selectButton b { color: #dedede; }
+
+.dropdown { border-color: #454545; background: #292929; }
+
+.dropdown button { color: #dedede; }
+
+.dropdown button:hover { background: #304238; }
+
+.tabs { background: #252526; border-color: #414141; }
+
+.tabs button { color: #bdbdbd; }
+
+.tabs button:hover { background: #303030; color: #fff; }
+
+.tabs .tabActive { background: #286b4c; color: #fff; }
+
+.dashboard button:focus-visible, .dashboard input:focus-visible { outline-color: #2fbd83; }
+
+.metricCard, .panel { background: #252526; border-color: #383838; box-shadow: none; }
+
+.metricHeading, .panelHeader h3 { color: #dedede; }
+
+.metricHeading svg, .panelHeadingIcon { color: #65c997; }
+
+.metricValue { color: #f0f0f0; }
+
+.metricFoot { color: #969696; }
+
+.tone_cyan, .tone_pink, .tone_blue, .tone_green, .tone_amber { border-color: #383838; }
+
+.tone_cyan .metricHeading svg, .tone_pink .metricHeading svg,
+
+.tone_blue .metricHeading svg, .tone_green .metricHeading svg { color: #65c997; }
+
+.tone_amber .metricHeading svg { color: #c6a36a; }
+
+.sparkline { opacity: .75; }
+
+.smallAction, .aiBadge { background: #292929; border-color: #47765e; color: #c8e8d5; }
+
+.smallAction:hover { border-color: #2fbd83; }
+
+.gridLine { stroke: rgba(190,190,190,.13); }
+
+.axisText { fill: #a8a8a8; }
+
+.chartAxis { stroke: #858585; }
+
+.diagonal { stroke: #8f9e94; }
+
+.legend, .compareLegend { color: #bdbdbd; }
+
+.rocChart > span { border-color: #47765e; background: #292929; }
+
+.matrixAxis { color: #bdbdbd; }
+
+.matrixCell { border-color: rgba(47,189,131,.35); }
+
+.featureFallback span, .datasetAxis, .donutTitle { color: #bdbdbd; }
+
+.featureFallback i { background: #353535; }
+
+.featureFallback i b { background: linear-gradient(90deg,#3dbb83,#4d9d87); }
+
+.datasetStats { border-bottom-color: #383838; }
+
+.datasetStats small, .donutLegend span { color: #a8a8a8; }
+
+.datasetStats b, .donutLegend b { color: #dedede; }
+
+.datasetFeatureStrip { border-bottom-color: #383838; }
+
+.datasetFeatureStrip span { background: linear-gradient(180deg,#57c992,#267c55); border-color: #4aa879; }
+
+.donut { background-color: #3b9e78; }
+
+.donut > div { background: #252526; }
+
+.donut strong { color: #f0f0f0; }
+
+.donut small { color: #a8a8a8; }
+
+.purpleDot { background: #39b77f; }
+
+.cyanDot { background: #72bfa1; }
+
+.compareLegend .purpleDot { background: #39b77f; }
+
+.compareBars { border-bottom-color: #414141; }
+
+.purpleBar { background: linear-gradient(180deg,#68d6a0,#27885e); }
+
+.cyanBar { background: linear-gradient(180deg,#79c9ae,#398b70); }
+
+.pinkBar { background: linear-gradient(180deg,#b0c98c,#6c9d73); }
+
+.compareGroup small { color: #bdbdbd; }
+
+.insightList li { color: #d0d0d0; }
+
+.insightList svg { background: #286b4c; }
+
+.historyTable th { border-bottom-color: #414141; color: #a8a8a8; }
+
+.historyTable td { border-bottom-color: #353535; color: #dedede; }
+
+.historyTable tbody tr:hover { background: rgba(47,189,131,.08); }
+
+.historyTable .selectedRow { outline-color: #2fbd83; background: rgba(47,189,131,.11); }
+
+.successStatus { background: rgba(47,189,131,.16); color: #70d5a3; }
+
+.empty { color: #999; }
+
+.empty > span, .historyIcon { border-color: rgba(47,189,131,.28); color: #65c997; background: rgba(47,189,131,.08); }
+
+.empty strong, .detailGrid b, .evaluationGrid strong, .rocAucSummary strong { color: #dedede; }
+
+.empty p, .detailGrid small, .evaluationGrid small, .historyList small, .historyList time { color: #999; }
+
+.detailGrid div, .evaluationGrid div { border-color: #383838; background: #292929; }
+
+.featureChips span { background: rgba(47,189,131,.09); border-color: rgba(47,189,131,.3); color: #c9ead8; }
+
+.rocAucSummary { border-color: rgba(47,189,131,.25); }
+
+.rocAucSummary small { color: #a8a8a8; }
+
+.historyList button { border-bottom-color: #383838; }
+
+.historyList b { color: #dedede; }
+
+.footer { color: #858585; }
+
+.errorNotice { border-color: rgba(196,154,83,.35); background: rgba(120,90,40,.14); }
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .dockNavItem, .tabs button, .newExperiment, .topIcon, .smallAction {
+
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+
+  }
+
+}
+
+/* Machine Learning dashboard is rendered inside the parent Dock Studio shell. */
+
+.dashboard .appTopbar,
+
+.dashboard .dockSidebar {
+
+  display: none;
+
+}
+
+.dashboard .shell {
+
+  display: block;
+
+  min-height: 0;
+
+}
+
+.dashboard .main {
+
+  width: 100%;
+
+  min-width: 0;
+
+  padding-top: 0;
+
+}
+
+/* Responsive alignment for the Workbench heading and selector controls. */
+
+.dashboard .pageHead {
+
+  display: grid;
+
+  grid-template-columns: minmax(280px, 0.95fr) minmax(0, 1.4fr);
+
+  align-items: center;
+
+  justify-content: stretch;
+
+  column-gap: clamp(16px, 2vw, 30px);
+
+  row-gap: 14px;
+
+  width: 100%;
+
+}
+
+.dashboard .titleBlock {
+
+  min-width: 0;
+
+  width: 100%;
+
+}
+
+.dashboard .titleBlock h1 {
+
+  white-space: normal;
+
+}
+
+.dashboard .headControls {
+
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+
+  align-items: center;
+
+  justify-content: stretch;
+
+  gap: clamp(8px, 1vw, 12px);
+
+  width: 100%;
+
+  min-width: 0;
+
+}
+
+.dashboard .selectWrap {
+
+  width: 100%;
+
+  min-width: 0;
+
+}
+
+.dashboard .selectButton {
+
+  width: 100%;
+
+  min-width: 0;
+
+}
+
+.dashboard .newExperiment {
+
+  min-width: max-content;
+
+}
+
+@media (max-width: 1120px) {
+
+  .dashboard .pageHead {
+
+    grid-template-columns: minmax(0, 1fr);
+
+    align-items: stretch;
+
+  }
+
+  .dashboard .headControls {
+
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+
+  }
+
+}
+
+@media (max-width: 680px) {
+
+  .dashboard .headControls {
+
+    grid-template-columns: minmax(0, 1fr);
+
+  }
+
+  .dashboard .newExperiment {
+
+    width: 100%;
+
+  }
+
+}

@@ -1,0 +1,143 @@
+
+.wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  
+  .trigger {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--blog-border, #e5e7eb);
+    border-radius: 9px;
+    background: var(--blog-surface, #ffffff);
+    color: var(--blog-text-secondary, #647067);
+    cursor: pointer;
+    transition:
+      background 160ms ease,
+      color 160ms ease,
+      border-color 160ms ease,
+      transform 160ms ease;
+  }
+  
+  .trigger:hover {
+    color: #16834a;
+    border-color: #16834a;
+    background: rgba(22, 131, 74, 0.07);
+  }
+  
+  .trigger:active {
+    transform: scale(0.96);
+  }
+  
+  .trigger:focus-visible,
+  .menuItem:focus-visible {
+    outline: 2px solid #16834a;
+    outline-offset: 3px;
+  }
+  
+  .menu {
+    position: absolute;
+    z-index: 100;
+    top: calc(100% + 9px);
+    right: 0;
+    width: 210px;
+    padding: 7px;
+    border: 1px solid var(--blog-border, #e5e7eb);
+    border-radius: 12px;
+    background: var(--blog-surface, #ffffff);
+    color: var(--blog-text, #202820);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+    animation: shareMenuEnter 140ms ease-out;
+  }
+  
+  .menuHeader {
+    padding: 8px 10px 9px;
+    color: var(--blog-text-secondary, #647067);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  
+  .menuItem {
+    width: 100%;
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background 140ms ease,
+      color 140ms ease;
+  }
+  
+  .menuItem:hover {
+    background: rgba(22, 131, 74, 0.08);
+    color: #16834a;
+  }
+  
+  .menuItem svg {
+    flex-shrink: 0;
+  }
+  
+  .successIcon {
+    color: #16834a;
+  }
+  
+  .xIcon {
+    width: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  
+  .linkedinIcon {
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+    background: #2867a8;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+  }
+  
+  @keyframes shareMenuEnter {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .trigger,
+    .menuItem {
+      transition: none;
+    }
+  
+    .menu {
+      animation: none;
+    }
+  }
+  

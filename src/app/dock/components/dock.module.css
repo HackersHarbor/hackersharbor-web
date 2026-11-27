@@ -8130,3 +8130,47 @@ overflow-x: hidden !important;
   padding-top: 0;
   padding-bottom: 0;
 }
+
+
+
+/* =========================================================
+   DOCK HEADER — BRAND DIVIDER ALIGNMENT
+   The topbar is 44px tall. Keep the brand separator centered
+   and extend it to the requested 38.5px visual height.
+   This final, fully-scoped rule overrides earlier duplicates.
+   ========================================================= */
+.studio .topbar .brandArea > .brandDivider {
+  display: block;
+  align-self: center;
+  box-sizing: border-box;
+  width: 1px;
+  min-width: 1px;
+  height: 38.5px;
+  min-height: 38.5px;
+  max-height: 38.5px;
+  flex: 0 0 1px;
+  margin: 0 4px;
+  padding: 0;
+  background: #383838 !important;
+  border: 0;
+}
+
+
+/* =========================================================
+   FINAL SHARED HEADER ALIGNMENT
+   The Dock breadcrumb and DockSidebar header are sibling
+   rows inside the workspace. Keep their outer geometry exact.
+   ========================================================= */
+
+.studio .breadcrumbBar {
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 38.5px;
+  height: 38.5px;
+  min-height: 38.5px;
+  max-height: 38.5px;
+  margin: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-bottom: 1px solid var(--border);
+}

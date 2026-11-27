@@ -1,0 +1,107 @@
+
+.upvoteWrapper {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    min-width: 0;
+  }
+  
+  .upvoteButton {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 8px 13px;
+    border: 1px solid var(--border, #dce4dc);
+    border-radius: 7px;
+    background: var(--surface, #ffffff);
+    color: var(--text-secondary, #526052);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      color 160ms ease,
+      background 160ms ease,
+      border-color 160ms ease,
+      transform 160ms ease;
+  }
+  
+  .upvoteButton:hover:not(:disabled) {
+    border-color: #398653;
+    background: rgba(57, 134, 83, 0.06);
+    color: #287344;
+  }
+  
+  .upvoteButton:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  
+  .upvoteButton:focus-visible {
+    outline: 2px solid #398653;
+    outline-offset: 3px;
+  }
+  
+  .upvoteButton.upvoted {
+    border-color: #398653;
+    background: rgba(57, 134, 83, 0.1);
+    color: #287344;
+  }
+  
+  .upvoteButton:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+  
+  .upvoteCount {
+    display: inline-flex;
+    min-width: 21px;
+    height: 21px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+    border-radius: 5px;
+    background: rgba(57, 134, 83, 0.09);
+    color: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  
+  .statusMessage {
+    min-height: 14px;
+    color: var(--text-secondary, #667366);
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  
+  :global([data-theme="dark"]) .upvoteButton {
+    border-color: var(--border, #354239);
+    background: var(--surface, #18221b);
+    color: var(--text-secondary, #b6c3b8);
+  }
+  
+  :global([data-theme="dark"]) .upvoteButton:hover:not(:disabled),
+  :global([data-theme="dark"]) .upvoteButton.upvoted {
+    border-color: #65b77c;
+    background: rgba(101, 183, 124, 0.12);
+    color: #8bd69f;
+  }
+  
+  :global([data-theme="dark"]) .upvoteCount {
+    background: rgba(101, 183, 124, 0.12);
+  }
+  
+  :global([data-theme="dark"]) .statusMessage {
+    color: #a8b6aa;
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .upvoteButton {
+      transition: none;
+    }
+  }
+  

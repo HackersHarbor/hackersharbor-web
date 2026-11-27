@@ -2,41 +2,52 @@
 import Link from "next/link";
 import styles from "./blog-components.module.css";
 
+const editorialSections = [
+  { label: "AI & Systems", href: "/blog/ai-systems" },
+  { label: "Infrastructure", href: "/blog?category=infrastructure" },
+  { label: "Hardware & Silicon", href: "/blog?category=hardware-silicon" },
+  { label: "Developer Tools", href: "/blog?category=developer-tools" },
+  { label: "Security & Policy", href: "/blog?category=security-policy" },
+];
+
 export default function BlogFooter() {
   return (
     <footer className={styles.footer}>
       <div className={styles.footerMain}>
         <div className={styles.footerIntro}>
           <Link href="/blog" className={styles.footerBrand}>
-            HACKERS<span>HARBOR</span>
+            HACKERS<span>HARBOR</span> JOURNAL
           </Link>
 
           <p>
-            Knowledge, engineering and ideas for people
-            building what comes next.
+            Independent engineering and technology insights for
+            curious minds, developers, and people building what comes next.
           </p>
         </div>
 
         <div className={styles.footerLinks}>
           <div>
-            <strong>QUICK LINKS</strong>
-            <Link href="/blog">Discover</Link>
-            <Link href="/blog/search">Search articles</Link>
-            <Link href="/blog/topics">Topics</Link>
+            <strong>EDITORIAL SECTIONS</strong>
+            {editorialSections.map((section) => (
+              <Link key={section.href} href={section.href}>
+                {section.label}
+              </Link>
+            ))}
           </div>
 
           <div>
-            <strong>CONTRIBUTE</strong>
+            <strong>QUICK LINKS</strong>
+            <Link href="/blog">Discover</Link>
+            <Link href="/blog/search">Search articles</Link>
             <Link href="/blog/studio">Blog Studio</Link>
-            <Link href="/blog">Editorial</Link>
           </div>
         </div>
 
         <div className={styles.footerContact}>
-          <strong>GET IN TOUCH</strong>
+          <strong>CONTRIBUTE</strong>
 
           <p>
-            Have an idea to share? Visit Blog Studio
+            Have an idea worth sharing? Visit Blog Studio
             and contribute to the HackersHarbor community.
           </p>
 
@@ -48,11 +59,11 @@ export default function BlogFooter() {
 
       <div className={styles.footerBottom}>
         <span>
-          © {new Date().getFullYear()} HackersHarbor
+          © {new Date().getFullYear()} HackersHarbor. All rights reserved.
         </span>
 
         <span>
-          Built for curious minds and ambitious builders.
+          ENGINEERING · DATA · AI · SYSTEMS
         </span>
       </div>
     </footer>
